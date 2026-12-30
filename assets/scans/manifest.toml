@@ -1,0 +1,32 @@
+[polyhaven]
+source = "https://polyhaven.com/a/{id}"
+license = "CC0-1.0"
+license_url = "https://polyhaven.com/license"
+
+[apollo]
+source = "https://ares.jsc.nasa.gov/astromaterials3d/sample-details.htm?sample={id}"
+license = "CC0-1.0"
+credit_url = "https://ares.jsc.nasa.gov/astromaterials3d/faqs.htm#useof"
+credit = """NASA/These 3D reconstructed image data were produced at the Lunar Sample Laboratory Facility
+for Astromaterials 3D in NASA’s Acquisition & Curation Office and were funded by NASA Planetary Data
+Archiving, Restoration, and Tools Program, Proposal No.: 15-PDART15_2-0041."""
+
+[apollo.license_urls]
+10017-15 = "https://sketchfab.com/3d-models/apollo-lunar-sample-1001715-0fb3731474d6445dae7ad1ab8e13f046"
+12019-0 = "https://sketchfab.com/3d-models/apollo-lunar-sample-120190-83174f6e838a40afa1b4bf0b2718676f"
+
+# Array order. SHA-256 of 2K glTF, binary, diffuse, ARM and OpenGL normal in order.
+# Numeric IDs are Apollo basalts, hashed as web-resolution OBJ then JPEG.
+[models]
+rock_face_01 = "36833779c1b783e45f7a4e7eebbe0201f7104e7258c224c6b4a380dd52ec0df3"
+rock_face_02 = "4df2696db8c2c42a1a6097f9c8a89ecf52470d7678a0bc644ea4f1c5ecec33cc"
+coastal_cliff_04 = "ca1f2ad5e8198db43237e56298027ff29dff36f343c830f054065cac1d210f44"
+namaqualand_cliff_02 = "2d2e0dd0b3948519a616c0b18d8412b3d438d698d5755d0bd9fe4e05b2e3479e"
+coastal_cliff_02 = "3173d081624f9b2b7533d5906b8b4266d35c9b012686de4c69099c5c66f19ddc"
+mountainside = "c63e91fc5519aec9d224c3f815b676174c735635232996f9c04998d2a6b7e011"
+boulder_01 = "50bf9e932c96e75e4df998cd526bfd52844cffa9075250e54c6a3a86f6b92ade"
+rock_07 = "1293704909b3ba4d91127112643c274ba7def5932432eddcfd55e4fae8ad00ce"
+rock_09 = "241f4343811b1fba70fcba55d9aa3944b3a30b2f0f15825e705a4ae6f86c1834"
+stone_01 = "5108dee796885e47060d808f986e6c9cef008bb92a24d7596585b6eb6a728485"
+10017-15 = "aac448e2fe6b02e1affede211fb4c56c14d2b5d34227e3c7eb75af43fc0458ef"
+12019-0 = "bf1f8f28afcc26cb245297c9e9e9f31b53c18ae1b6c44887033f1d7a847b76ba"

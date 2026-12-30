@@ -1,0 +1,7 @@
+[build]
+# A cache of whole crates has nothing to give to a program of one.
+rustc-wrapper = ""
+
+[target.x86_64-unknown-linux-gnu]
+# An address that is fixed spares relocations, and the C in engine/native counts on it.
+rustflags = ["-C", "target-cpu=native", "-C", "relocation-model=static"]

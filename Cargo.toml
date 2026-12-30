@@ -1,0 +1,16 @@
+[package]
+name = "orogen"
+version = "0.1.0"
+edition = "2024"
+build = "engine/build.rs"
+
+[[bin]]
+name = "orogen"
+path = "engine/main.rs"
+
+# An edit is built in 1 to 3 seconds. `lto = true` with one unit would take 25, for a program 5% smaller and 4% faster.
+[profile.release]
+codegen-units = 64
+incremental = true
+panic = "abort"
+strip = true

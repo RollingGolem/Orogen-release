@@ -1,0 +1,19 @@
+//! What the world, its models, the engine, the GPU layer in C and the shaders share.
+pub mod biome;
+pub mod coder;
+pub mod file;
+pub mod joints;
+pub mod layout;
+pub mod math;
+pub mod par;
+pub mod passes;
+pub mod records;
+pub mod rng;
+pub mod rock;
+pub mod shared;
+pub mod shelf;
+pub mod simd;
+pub mod species;
+pub mod tint;
+pub mod squeeze;
+pub mod wire;

@@ -1,0 +1,2353 @@
+# What people know better than the rules of the bake: a line each with a verb, a place or the number of a lake, what else the verb asks for, and after two spaces why.
+# Places go by latitude and longitude, lakes by their number in HydroLAKES, and boxes by south, north, west and east.
+
+# ----------------------------------------------------------------------------------------------------
+# Lakes and shores, for lakes.rs.
+# ----------------------------------------------------------------------------------------------------
+# natural NUMBER: a lake that a dam at most raised, whatever the lists of dams say.
+natural 49  Michikamau in Smallwood Reservoir
+natural 51  Cedar Lake, Manitoba
+natural 61  Red Lake, Minnesota
+natural 655  a lake of Quebec
+natural 698  the Arrow Lakes
+natural 719  Lake Pend Oreille
+natural 727  Lake Chelan
+natural 729  Lake Coeur d'Alene
+natural 730  Flathead Lake
+natural 735  Lake Winnibigoshish
+natural 738  Leech Lake
+natural 747  Chesuncook Lake
+natural 751  Moosehead Lake
+natural 765  Jackson Lake
+natural 766  Sebago Lake
+natural 772  Cayuga Lake
+natural 777  Upper Klamath Lake
+natural 788  Utah Lake
+natural 854  Lake Kissimmee
+natural 1081  Storuman
+natural 1096  Ondozero
+natural 1102  Kallsjön
+natural 1162  Skagern
+natural 1522  Lake Rkiz
+natural 1699  Great Lake, Tasmania
+natural 9094  Skaneateles Lake
+natural 9118  Hart Lake
+natural 9129  Chautauqua Lake
+natural 7974  Whatshan Lake
+natural 9061  Crescent Lake, Oregon
+natural 9725  Cajititlán
+natural 10261  Lagunillas, Peru
+natural 10535  a lake of the Andes in Neuquén
+natural 12001  Þórisvatn
+natural 12992  Loch Shin
+natural 13078  Loch Lochy
+natural 13119  Loch Awe
+natural 13132  Loch Katrine
+natural 15540  Changqiaohai, Yunnan
+natural 15542  Datunhai, Yunnan
+natural 16671  Lake Echo, Tasmania
+natural 16679  Lake Ohau
+natural 109076  Wallowa Lake
+natural 111093  New Fork Lake
+natural 111121  Willow Lake, Wyoming
+natural 111177  Boulder Lake, Wyoming
+natural 112292  Independence Lake, California
+natural 112327  Donner Lake
+natural 112608  Panguitch Lake
+natural 115314  Zumpango
+natural 160303  Loch Treig
+natural 160829  Loch Arklet
+natural 176816  Lashihai
+natural 1349725  Gosausee
+natural 1360433  Kozjak at Plitvice
+natural 1427120  Dove Lake, Tasmania
+natural 1336  Hala Hu
+natural 14167  Lac du Bourget
+natural 16665  Arthurs Lake, Tasmania
+natural 105435  a lake by the Coeur d'Alene River
+natural 172258  Petrov Lake
+natural 174622  Band-e Amir
+natural 177367  Sun Moon Lake
+natural 179937  a crater lake at Bishoftu
+natural 179944  Wenchi
+natural 180362  Lake Nyos
+natural 181939  a crater lake of northern Madagascar
+natural 1418  Wabu
+natural 15206  Gucheng
+natural 15347  a lake by Poyang
+natural 15458  Manchar
+
+# made NUMBER: a lake that people made, which those lists lack.
+made 55  Manicouagan
+made 122  Zaysan, which Bukhtarma swallowed
+made 137  Sarygamysh, drain water
+made 138  Aydar, drain water
+made 144  Tharthar
+made 462  Notigi
+made 593  a reservoir of Churchill Falls
+made 829  the Salton Sea
+made 1049  Lokka and Porttipahta
+made 1158  Narva
+made 1327  Dengizkul, drain water
+made 1345  Zeid
+made 1455  the Bitter Lakes, which the canal filled
+made 1492  a lake of Toshka
+made 1494  another
+made 1495  another
+made 1551  Lake Maga
+made 1701  Lake Pedder
+made 13146  Vazuza
+made 13428  Sergeyevka
+made 13694  the pond that cooled Chernobyl
+made 14521  a reservoir in Xinjiang
+made 14575  another
+made 14600  drain water by Bukhara
+made 14651  more of it
+made 14660  drain water of Turkmenistan
+made 15293  ponds by Khorramshahr
+made 107066  the drowned mouth of the Palouse
+made 116980  an arm of Daule Peripa
+made 116983  another
+made 116996  another
+made 116997  another
+made 184662  Penrith Lakes
+made 1425741  more of them
+made 1425746  more of them
+
+# raised NUMBER METRES: by how much a dam raised a deep natural lake.
+raised 698 12  the Arrow Lakes
+raised 765 11  Jackson Lake
+raised 1699 18  Great Lake, Tasmania
+raised 1703 46  Pukaki
+raised 1704 18  Hawea
+
+# sounded NUMBER METRES: the mean depth, in place of the book or the floor from GEBCO.
+sounded 148 2  Taihu
+sounded 1001 49  Cardiel
+sounded 1416 1.44  Gaoyou
+sounded 1462 2.9  Futou
+sounded 15226 8  the south basin of the Dead Sea
+sounded 15237 8  and its other part
+sounded 15270 2.8  Caizi, whose floor is missing from GEBCO, by the book
+sounded 175868 4.3  the eastern arm of Caizi, by the book
+
+# stood NUMBER PLACE METRES: where a drowned river stood, for what an even fall would miss.
+stood 82 -24.11 -54.32 112  Guaíra, below its falls
+stood 82 -24.06 -54.25 219  Guaíra, above them
+stood 152 22.35 31.62 117  the Nile at Abu Simbel
+stood 152 21.87 31.25 121  the Nile at the foot of its second cataract
+
+# foot NUMBER PLACE [FLOW]: where the river shows below a dam in a deep gorge, or where the lake drained that a river was led into, with the cubic metres a
+# second that are its own.
+foot 802 36.917 -111.4931  Glen Canyon
+foot 1306 41.6547 72.6358  Toktogul
+foot 593 53.6435 -64.39 10  past the falls of the Churchill, which was led into it
+
+# tall NUMBER METRES: how high a dam is.
+tall 15105 160  Ranjit Sagar
+
+# mouth NUMBER PLACE PLACE: the mouth of a natural lake that a reservoir joins, from bank to bank.
+mouth 11 51.8715 104.806 51.8705 104.83  Baikal, where the Angara leaves it for Irkutsk
+mouth 122 48.263 83.53 48.29 83.435  Zaysan, which Bukhtarma joins
+mouth 112126 40.2479 -105.8244 40.2418 -105.8276  Grand Lake, which Shadow Mountain joins
+
+# fill PLACE METRES DIKES [ponds]: a lake that people drained or starved, how high it stood, and how high the dikes and banks in it are that drown.
+# With ponds, fill the broad basin after the fish ponds have gone.
+fill 40.3 45.35 1915.9 0  Sevan
+fill 37.6 45.4 1275.9 0  Urmia
+fill 42 13.55 661 0  Fucino
+fill 19.47 -98.98 2242 0  Texcoco
+fill 38.7 -118.72 1247 0  Walker Lake
+fill 38.45 23.05 95 0  Copais
+fill 31.5 35.5 -390.75 9  the Dead Sea
+fill 41 -112.7 1280 6  Great Salt Lake
+fill 38.65 31.17 964.75 0  Eber
+fill -34.5 -71.17 201 0  Tagua Tagua
+fill 33.07 35.61 64.5 0  Hula
+fill 45.2 60 53 0  Aral
+fill 36.43 -117.95 1096 0  Owens Lake
+fill 40.15 -119.34 1175 0  Winnemucca Lake
+fill 36.05 -119.8 60 3  Tulare
+fill 16.69 81.30 2.5 2 ponds  Kolleru
+fill 27.951 86.6902 4743.25 0  Dudh Pokhari, Gokyo
+fill 27.94115 86.699 4709.5 0  Taujung Tsho, Gokyo
+
+# canal REACH PLACE PLACE ...: a canal through land, and the samples beside it that go too, with their banks: 0 for none but the water.
+canal 12 31.28 32.31 30.93 32.315 30.8 32.32 30.7 32.345 30.6 32.32 30.55 32.31 30.41 32.36  Suez, from Port Said to the Bitter Lakes
+canal 12 30.23 32.555 30 32.585 29.94 32.565  Suez, from there to its gulf
+canal 0 9.12 -79.71 9.05 -79.65 9 -79.6 8.95 -79.57  Panama, from the locks of Gatún's lake to the Pacific
+canal 5 37.9495 22.9605 37.9185 23.0075  Corinth
+canal 4 43.2428 -79.2156 43.2169 -79.2124 43.1713 -79.1933 43.125 -79.1924 43.0937 -79.2066 43.0353 -79.2114 43.0037 -79.2134 42.9612 -79.2269 42.875 -79.2485  the Welland Canal past Niagara
+canal 4 43.0353 -79.2114 43.0229 -79.232 43.0017 -79.2409 42.9889 -79.2529 42.9612 -79.2522 42.9612 -79.2269 42.9571 -79.185  its older bed
+canal 4 43.048 -79.1169 43.0928 -79.114 43.1048 -79.0947 43.1234 -79.0811 43.1287 -79.0808 43.1446 -79.049  what turns Niagara's water into power
+canal 5 38.798 -90.1235 38.7868 -90.1228 38.7653 -90.135 38.727 -90.1621 38.7 -90.1819 38.685 -90.193  the Chain of Rocks Canal at St. Louis
+canal 5 30.6643 46.9085 30.6678 46.953 30.6594 46.9979 30.6762 47.0296 30.6945 47.0642 30.7065 47.1541  a drain of Iraq
+canal 4 30.5931 47.6428 30.5449 47.6987 30.4983 47.7311 30.3595 47.7931 30.2971 47.832  another
+canal 13 45.2305 -74.149 45.2196 -74.0988 45.218 -74.0625 45.2219 -74.0243 45.2326 -73.9933 45.2539 -73.9635 45.2992 -73.9128 45.315 -73.895  Beauharnois by Montreal
+
+# level PLACE PLACE ...: a basin, pit or heap that people made, by its outline.
+level 43.1631 -78.9821 43.1437 -78.9703 43.1367 -78.9849 43.1368 -79.0214 43.1396 -79.0372 43.1457 -79.0372 43.1445 -79.0257 43.1599 -79.0085 43.1608 -79.0036  the Lewiston Reservoir at Niagara
+level 43.1327 -78.9508 43.1259 -78.9503 43.1248 -78.9592 43.1312 -78.9597  a basin beside it
+level 43.1057 -78.9841 43.0979 -78.9819 43.0924 -78.9877 43.0927 -78.9978 43.0995 -79.0002 43.1063 -78.9929  another at Niagara Falls
+level 43.1319 -79.1582 43.124 -79.1597 43.1181 -79.1704 43.1255 -79.17  a pit by the Welland Canal
+
+# tide BOX: a country won from the sea.
+tide 51.2 53.6 3.3 7.2  the Netherlands
+
+# dry BOX [METRES]: what lies as a lake where salt or fish is made, or as an arm of a reservoir, or since the Caspian has left it, if it stands higher than so
+# many metres.
+dry 40.33 40.66 90.67 90.91  potash at Lop Nur
+dry 37.38 37.73 93.42 94.1  salt at Taijinar in the Qaidam
+dry 36.65 36.94 95.02 95.95 2678.6  salt about Dabuxun
+dry 36.94 37.08 95.37 95.9  salt north of it
+dry 36.88 37.02 94.4 94.94  salt west of it
+dry 40.65 40.75 -114.01 -113.88  potash at Bonneville
+dry 38.465 38.525 -109.7 -109.66  potash at Moab
+dry 35.7 35.97 -119.85 -119.55  ponds where Tulare lay
+dry 37.3 37.385 -110.97 -110.9  an arm of Lake Powell
+dry -20.38 -20.16 118.55 119  salt at Port Hedland
+dry -20.8 -20.66 116.6 116.8  salt at Dampier
+dry -34.88 -34.62 138.38 138.62  salt at Adelaide
+dry -33.75 -33.66 150.655 150.7  Penrith Lakes
+dry 30.5 31.1 47.95 48.4  fish ponds by Khorramshahr
+dry 30.9 31.1 47.6 48  more of them in Iraq
+dry 23 24.7 69.6 71.8  salt in Kutch
+dry 30.93 31.055 35.35 35.5  the south of the Dead Sea
+dry 44 45 52.7 53.36  the Caspian's Dead Kultuk
+dry 44.2 46 53.35 55.2  more of it
+
+# still BOX: a lake that the mask has as a river.
+still -32.1 -31.55 137.4 138.1  the south of Lake Torrens
+
+# sea PLACE PLACE ...: land that people heaped up in the sea, by its outline.
+sea 25.145 55.1 25.145 55.152 25.113 55.156 25.099 55.146 25.095 55.1  the Palm Jumeirah, Dubai
+sea 25.045 54.945 25.045 55.03 25 55.035 24.972 55 24.965 54.945  the Palm Jebel Ali
+sea 25.265 55.12 25.265 55.2 25.19 55.2 25.19 55.12  the World
+sea 25.36 55.22 25.36 55.33 25.3 55.325 25.275 55.3 25.262 55.272 25.25 55.25  the Palm Deira
+sea 25.05 55.03 25.05 55.08 25.03 55.077 25.005 55.06 24.99 55.045  the harbour of Jebel Ali
+sea 26.35 50.62 26.35 50.7 26.26 50.7 26.27 50.63  islands off Bahrain
+sea 25.87 50.585 25.87 50.64 25.79 50.64 25.79 50.585  more of them
+sea -44.66294 167.90891 -44.66415 167.92084 -44.66653 167.92282 -44.66778 167.92714 -44.67077 167.92817 -44.67133 167.92691 -44.66965 167.92312 -44.67035 167.92128 -44.67038 167.91817 -44.66930 167.91463 -44.67092 167.91150 -44.66758 167.91062  Milford Sound past the harbour to the flats, Southland lidar
+sea -44.66934 167.91365 -44.67192 167.91168 -44.67565 167.91479 -44.67552 167.91776 -44.67629 167.91815 -44.67556 167.92358 -44.67607 167.92717 -44.67757 167.92435 -44.67854 167.92328 -44.68125 167.92714 -44.68242 167.92836 -44.68194 167.92200 -44.68413 167.91765 -44.68489 167.91232 -44.68047 167.91509 -44.67834 167.91516 -44.67777 167.91079 -44.67673 167.91232 -44.67579 167.91191 -44.67508 167.91049 -44.67023 167.91012  Deepwater Basin and the Cleddau mouth before its embankment, LINZ survey 72
+sea -44.67606 167.91071 -44.67735 167.91101 -44.67804 167.91269 -44.68256 167.90548 -44.68359 167.90816 -44.68309 167.91089 -44.68166 167.91449 -44.68325 167.91553 -44.68472 167.91037 -44.68436 167.90589 -44.68318 167.90312 -44.68207 167.90299 -44.67905 167.90867 -44.67825 167.90999 -44.67678 167.91034  along the island in the Arthur River
+
+# top PLACE REACH LOW SUMMIT [FLAT]: a top that the source has wrong, and the shuttle saw: the samples about it, the metres above which the source errs, 0 for
+# a whole island, the summit, for the shuttle falls short too, and how many metres about the place it is flat.
+top 27.988 86.925 45 7600 8849  Everest
+top 28.094 86.661 60 7600 8188  Cho Oyu
+top 27.889 87.089 60 7600 8485  Makalu
+top 27.703 88.147 90 7600 8586  Kangchenjunga
+top 28.698 83.487 90 7600 8167  Dhaulagiri
+top 28.549 84.561 90 7600 8163  Manaslu
+top 28.596 83.82 90 7600 8091  Annapurna
+top 28.352 85.779 90 7600 8027  Shishapangma
+top 35.237 74.589 90 7600 8126  Nanga Parbat
+top 35.881 76.514 60 7600 8611  K2
+top 35.76 76.64 90 7600 8080  Gasherbrum
+top 29.6395 95.0654 90 6900 7782  Namcha Barwa
+top -31.5878 159.075 135 0 875 230  Lord Howe
+top -31.754 159.251 14 0 562  Ball's Pyramid
+top 4.003 -81.607 26 0 360  Malpelo
+top 51.771 -10.54 12 0 218  Skellig Michael
+top 1.383 -91.817 30 0 253  Wolf
+top 1.678 -92.003 20 0 168  Darwin
+top -27.6 -144.33 80 0 650  Rapa
+top -33.703 -78.944 40 0 375  Santa Clara
+top 24.234 141.463 25 0 916  Minami Iwo
+top -4.483 55.235 62 0 740  Silhouette, which the source has lost whole
+top -4.392 55.245 25 0 194  North Island, likewise
+top 37.105 25.81 62 0 383  Donousa, likewise
+top 39.03 122.73 60 0 159  Zhangzi, likewise
+top 11.23 47.25 34 0 130  Maydh, likewise
+top 54.158 -57.142 45 0 90  an island off Labrador, likewise
+top -18.76 -141.77 190 0 8  Nengonengo, likewise
+top 14.62 168.97 240 0 8  Bokak, likewise
+top -56.71 -27.21 100 0 1005  Visokoi, likewise
+
+# below BOX: where dry land lies lower than the sea and the sea does not reach it.
+below 34 51 44 60  around the Caspian Sea
+below 30 33.4 35 36  the Dead Sea and the Jordan
+below 28 30.7 24.2 31.1  Qattara, Siwa and the Faiyum
+below 11 15.5 39.5 43  Danakil and Lake Assal
+below 42 44 87 92  Turpan
+below 35 38 -118.5 -115.5  Death Valley
+below 31.8 34.3 -117.5 -114.7  the Salton Sink
+below -32 -25 134 141  Lake Eyre
+below -51 -37 -71.5 -61.5  the hollows of Patagonia
+below 32.9 35 5 10  Chott Melrhir and Chott el Gharsa
+below 27 28.6 -13.4 -11.5  Sebkha Tah
+below 18.2 18.8 -72.3 -71.1  Lake Enriquillo
+below 29 31.2 18 22.2  Sabkhat Ghuzayyil and Marada
+below 31.2 32.3 15 16  Tawergha
+below 32.9 33.7 11 11.8  Sebkhet el Melah at Zarzis
+below 35.4 35.8 10.7 11.2  Moknine
+below 28 28.4 33 33.5  the coast of the Gulf of Suez
+below 16.5 19.4 -16.4 -15  the Aftout es Saheli
+below 21.5 23.2 -17 -15.7  the coast south of Dakhla
+below 23.5 24.6 50.8 52  the sabkhas at the foot of Qatar
+below 41.8 42.4 62.7 63.5  the Karakum
+below -6.6 -5.6 -81.3 -80.4  Bayóvar
+below -11.5 -11.1 -77.8 -77.4  Salinas de Huacho
+
+# ----------------------------------------------------------------------------------------------------
+# Rivers, for channels.rs.
+# ----------------------------------------------------------------------------------------------------
+# flood BOX: where pictures show other water than that of rivers about the courses of great ones.
+flood 23 24.8 68 72  the tide on the flats of Kutch
+flood -30.5 -29 -65.5 -63.5  the rains on a pan of salt in Argentina
+# dammed PLACE: a reservoir that no book knows.
+dammed 64.574 -18.153  Hágöngulón
+dammed 50.387 -112.468  Badger Lake
+
+# ----------------------------------------------------------------------------------------------------
+# Falls and steps, for weirs.rs.
+# ----------------------------------------------------------------------------------------------------
+# True falls, also where a dam stands on them now, and places where a river only passes lower water, and round lakes: no step within 2 km of them is a dam's.
+fall -17.926 25.854  Victoria Falls
+fall -25.695 -54.437  Iguazú
+fall 2.278 31.687  Murchison Falls
+fall 43.075 -79.075  Niagara
+fall -24.06 -54.253  Guaíra
+fall 50.389 -63.25  the Romaine
+fall 47.6 -79.452  Première Chute on the Ottawa
+fall 57.481 -69.307  the Caniapiscau
+fall 55.844 -68.423  the Caniapiscau
+fall 48.748 -80.58  the Abitibi
+fall 44.375 -77.788  Healey Falls
+fall 49.284 -81.638  Smooth Rock Falls
+fall 47.842 -80.447  the Montreal River
+fall 45.351 -122.616  Willamette Falls
+fall 14.354 -11.344  Félou
+fall 54.962 -60.377
+fall 0.341 -55.955
+fall 58.266 7.969  the Otra at Vennesla
+fall 58.284 12.281  Trollhättan
+fall 45.44 -75.694  Rideau Falls
+fall 45.421 -75.722  Chaudière Falls
+fall 69.37 29.697  Skogfoss on the Pasvik
+fall 57.432 -69.249  the Caniapiscau
+fall 53.248 -60.782  Muskrat Falls
+fall 42.214 -72.604  South Hadley Falls
+fall 6.252 -62.838  Canaima
+fall 60.706 11.788
+fall 49.0 -72.392
+fall -9.36 -38.209  Paulo Afonso
+fall 51.247 -77.982
+fall 55.238 -76.993
+fall 54.863 -60.617
+fall 51.359 -77.712
+fall 55.846 -76.185
+fall 63.805 -100.368
+fall 60.494 -96.645
+fall 66.013 -97.174
+fall 64.701 -96.698
+fall 67.398 64.471
+fall 4.44 11.774  the Sanaga
+fall -9.729 15.798
+fall 60.721 -144.576  the Copper River
+fall -1.684 -66.147
+fall 61.201 68.249  beside the Ob
+fall 40.5 109.803  beside the Yellow River
+fall 48.238 28.312  beside the Dniester
+fall 41.322 -88.885  beside the Illinois
+fall 39.43 -81.181  beside the Ohio
+fall 37.443 69.497  beside the Panj
+fall 13.963 121.306  Tikub, a crater
+fall -9.334 33.755  Masoko, a crater
+fall 57.136 79.646  a round lake
+# Falls that the radar smeared: a place, the samples about it that they fill, and the metres between what lies above and what below.
+smeared -25.6952 -54.4367 12 165  Iguazú
+smeared 2.278 31.687 9 652  Murchison Falls
+# As for lakes.rs: where the river stands at the head of a reservoir of the book that was half full when the radar flew.
+stood 1434685 58.6752 99.3003 144  Boguchany
+# Lakes beside a great river that it saw at several times: south, north, west, east, and the metres between which one takes the upper level.
+even 30.25 30.95 116.9 117.95 5.5 10  the Yangtze at Anqing
+# Plains, south, north, west and east, whose rivers rise so far in a year that the radar, which came at several seasons, left steps in them.
+rising -13 6.5 -75 -51  the Amazon
+rising 5 9 -77.5 -76  the Atrato
+rising -7 4 14 26  the Congo
+rising -10 -2 132 151  New Guinea
+
+# ----------------------------------------------------------------------------------------------------
+# Ponds, for ponds.rs.
+# ----------------------------------------------------------------------------------------------------
+# people BOX [ponds]: where nearly all lakes without a name are people's. With ponds, take the small pools beside the fish ponds too.
+people 29.9 30.7 112.4 113.7 ponds  the plain of the Jianghan
+people 29.63 29.76 113.19 113.28 ponds  fish ponds southwest of Honghu
+people 22.5 23.1 112.8 113.5 ponds  the delta of the Pearl River
+people 32.8 34.4 119.5 120.95 ponds  the ponds of Jiangsu
+people 38.85 39.25 117.5 118.6  the coast of Tangshan
+people 37.2 38.3 117.8 119.1  the delta of the Yellow River
+people 8.8 9.8 104.8 106.2  Cà Mau
+people 13.35 13.7 99.9 101  the coast at Bangkok
+people 16.4 16.85 80.9 81.6 ponds  Kolleru and the Godavari
+people 22.3 22.8 88.85 89.5  Khulna
+people 31.1 31.5 30.5 31.5  the Nile delta, the north
+people 24.5 25.5 -108.6 -107.8  the coast of Sinaloa
+people -3.3 -2.2 -80.2 -79.7  the Guayas
+people 30.6 31.4 120 120.9 ponds  south of Taihu
+people 31 31.9 119.2 119.9  west of Taihu
+people 23 23.5 120.05 120.25  Tainan
+people -6.3 -5.95 107 108.3  the coast of Karawang
+people 14.7 15 120.6 120.95  Pampanga
+people 45 45.3 20.3 20.9  the Banat
+people 48.95 49.3 14.6 14.9  Třeboň
+people 30 31 -91.9 -91.3  the Atchafalaya
+people 33 34.5 -91.6 -91  the Mississippi in Arkansas
+people 39.2 39.6 -122.1 -121.7  the Sacramento
+people 28.4 29.6 111.9 112.7  the plains by Dongting
+people 45 45.6 12.1 12.6  the lagoon of Venice
+people 30.6 31.1 46.6 47.5  the marshes of Iraq
+people 22.8 23.9 69.4 70.6  Kutch
+people 16.5 17.8 95.2 96  the delta of the Irrawaddy
+people 12.8 13.3 -87.5 -87.1  the Gulf of Fonseca
+people 46.9 47.3 39 39.9  the delta of the Don
+people -38.1 -37.9 144.5 144.7  Werribee by Melbourne
+people 10.1 11.1 -72 -71.1  west of Lake Maracaibo
+people -7 -5.9 106 113  the north coast of Java
+people -1.1 -0.2 117.2 117.7  the delta of the Mahakam
+people -5.7 -3.2 119.3 120.5  South Sulawesi
+people -5.2 -3.9 105.5 106  the coast of Lampung
+people 4.5 5.6 95.2 97.6  Aceh
+people 9.8 11 104.5 107  the delta of the Mekong
+people 19.8 21.1 105.8 107.1  the delta of the Red River
+people 13.7 14.4 99.8 101.2  the plain of the Chao Phraya
+people 20.2 21.8 109.4 111  Leizhou
+people 22 23.4 113.5 117  the coast of Guangdong
+people 23.5 26.5 117 120  the coast of Fujian
+people 28 30.5 120.5 122  the coast of Zhejiang
+people 40.7 41.2 121.4 122.4  the delta of the Liao
+people 39.25 39.7 117.3 118.9  north of Tianjin
+people 36.9 37.2 118.8 119.9  the Bay of Laizhou
+people 21.8 22.3 88.6 90  the Sundarbans
+people 15.7 16.4 80 81.3  the delta of the Krishna
+people 30.8 31.6 29.8 30.5  the Nile delta, the west
+people 30.8 31.6 31.5 32.6  the Nile delta, the east
+people 10.6 11.8 122 123.2  Panay and Negros
+people 15.9 16.3 120 120.5  Pangasinan
+# And where hardly any is.
+wild 60 62 63 80  the middle Ob
+wild 50 55 62 78  the steppe of northern Kazakhstan
+wild -4 0 -66 -54  the Amazon
+wild -20 -16 -58.5 -55  the Pantanal
+wild 6 8.5 -70 -66  the Llanos
+wild 6 9 29 31.5  the Sudd
+wild 30.5 36 80 92  Tibet
+wild -50 -45 -72 -67  Patagonia
+wild -38 -34 -63.5 -58.5  the Pampas
+wild -34 -28 137 146  the inland of South Australia
+wild 61 72 110 135  Yakutia
+wild 62 72 -165 -141  Alaska
+wild 42 42.8 -103 -100.5  the Sandhills of Nebraska
+wild 34 35.5 97 99  the upper Yellow River
+wild 46 51 90 110  Mongolia
+wild 13 15 10 14  the dunes by Lake Chad
+wild 66 72 60 85  Yamal and Gydan
+wild -14 -11 -67 -63  the plains of Moxos
+wild -25 -19 20 26  the Kalahari
+wild 55 60 -112 -100  northern Alberta and Saskatchewan
+wild 62 68 20 30  Lapland
+wild 45 47 -99 -97  the prairie of South Dakota
+wild 1.6 2.1 -157.6 -157.1  Kiritimati
+wild 23.5 27 -79 -76.5  the Bahamas
+wild 20.3 23.2 -84 -77  Cuba
+wild 28.9 29.6 -91.2 -89  the coast of Louisiana
+wild 44.4 47.2 47.2 54  the north shore of the Caspian
+wild 8.4 8.8 -62.4 -61.4  the delta of the Orinoco
+wild 44.5 47 73 76  Lake Balkhash
+wild -34 -26.7 -61 -58  the Paraná
+wild -31 -28 116 121  the Goldfields of Western Australia
+wild -16.8 -14 134 139.2  the Gulf of Carpentaria
+wild 21.8 22.7 -105.8 -105.3  the marshes of Nayarit
+wild 28 28.6 -97 -96.2  the coast of Texas
+wild 28.4 28.9 -80.9 -80.5  Cape Canaveral
+wild 24.3 25.2 90.9 92.2  the haors of Sylhet
+wild 18 18.5 -93.7 -92  the coast of Tabasco
+wild 8.8 9.5 -75 -74.3  Mompós
+wild 38 38.6 -76.3 -75.8  the Chesapeake Bay
+wild 17.5 20 -88.5 -87  the coast of Quintana Roo and Belize
+wild -37 -35.5 -58 -56.5  the Bay of Samborombón
+# whole PLACE [islands]: a true lake cut up into ponds. With islands, keep even small islets among them.
+whole 29.821 113.325  Honghu
+whole 29.208 112.51  Datong
+whole 30.017 114.21 islands  Futou
+whole 30.786 117.10 islands  Caizi
+whole 31.125 118.97 islands  Nanyi
+whole 31.485 118.919  Shijiu
+whole 31.287 118.908  Gucheng
+whole 31.632 119.831  Gehu
+whole 31.618 119.533  Changdang
+whole 31.20 120.15 islands  Taihu
+whole 31.222 120.823  Chenghu
+whole 31.6 120.75  Kuncheng
+whole 31.28 120.7  Dushu
+whole 32.87 119.28 islands  Gaoyou
+whole 33.25 119.12  Baima
+whole 34.61 117.295  Weishan
+whole 35.23 116.64  Nanyang
+whole 31.312 32.007  Manzala
+whole 31.318 31.911  Manzala
+whole 31.438 31.94  Manzala
+whole 31.241 32.24  Manzala
+whole 31.554 31.009  Burullus
+whole 31.191 29.976  Mariut
+whole 31.26 30.2  Idku
+whole 30.684 46.621  Hammar
+whole 30.77 46.999  Hammar
+whole 30.713 47.462  Hammar
+whole 30.731 47.232  Hammar
+# Lone ponds and basins that people made, found by eye.
+basin 66.4200 112.3480
+basin 66.4160 112.3820
+basin 62.8750 111.2980
+basin 62.9030 111.3540
+basin 61.6132 -156.8863
+basin 62.1293 71.0144
+basin 61.8118 73.2983
+basin 61.6091 79.5171
+basin 60.7665 64.9362
+basin 60.5971 69.2046
+basin 59.8390 60.1894
+basin 57.8804 38.7018
+basin 57.8957 54.6563
+basin 57.9507 55.2774
+basin 57.0549 40.3106
+basin 56.5124 42.2577
+basin 57.0837 53.9083
+basin 55.5213 36.6029
+basin 56.4853 44.1664
+basin 56.3048 61.9813
+basin 55.9678 72.5871
+basin 55.0678 67.2612
+basin 54.6830 69.5147
+basin 54.9927 73.1197
+basin 55.2884 73.4103
+basin 54.5883 89.4153
+basin 53.5417 8.0014
+basin 53.9115 34.4593
+basin 53.9265 37.6645
+basin 53.8747 38.5589
+basin 54.0581 38.7323
+basin 54.3556 60.8809
+basin 54.0057 77.7364
+basin 53.8245 87.1350
+basin 53.6740 91.3280
+basin 52.5777 -0.0740
+basin 52.8113 4.6900
+basin 53.0833 6.9524
+basin 53.1662 7.4325
+basin 53.0444 8.0060
+basin 53.1133 8.2815
+basin 52.6333 25.5245
+basin 52.8522 26.1595
+basin 52.5103 26.7560
+basin 52.7928 26.7651
+basin 52.7615 26.7862
+basin 52.5696 41.5771
+basin 52.9548 62.1226
+basin 52.9581 81.1441
+basin 52.6852 136.4913
+basin 51.6523 -1.9856
+basin 51.7328 -1.3908
+basin 51.9253 4.0037
+basin 51.8352 4.4116
+basin 51.6079 5.1842
+basin 51.9796 5.4844
+basin 52.0712 9.3971
+basin 51.7820 9.9156
+basin 51.9105 11.5582
+basin 51.8155 11.8224
+basin 51.5357 17.3191
+basin 51.6591 21.4227
+basin 51.7732 24.2752
+basin 52.0404 24.6489
+basin 52.0996 24.8785
+basin 52.0593 25.2215
+basin 52.3636 25.5593
+basin 52.2803 26.2893
+basin 52.2686 26.3125
+basin 52.4375 27.0152
+basin 52.2161 27.3738
+basin 52.4229 27.8541
+basin 52.4262 27.8730
+basin 51.9630 28.4170
+basin 51.8204 31.2260
+basin 51.8188 31.2324
+basin 52.0936 47.8946
+basin 51.8029 70.0302
+basin 52.2612 77.1309
+basin 51.9886 106.8259
+basin 51.1539 3.7066
+basin 51.2661 4.2318
+basin 51.2335 5.2100
+basin 51.2466 5.3636
+basin 51.1849 5.8761
+basin 51.4730 10.8404
+basin 51.3276 11.1853
+basin 51.3746 14.4213
+basin 51.3843 14.4243
+basin 50.5834 14.6494
+basin 51.4894 17.0028
+basin 51.4708 17.0284
+basin 51.4893 17.0389
+basin 51.0585 17.1654
+basin 51.4473 17.4265
+basin 50.9580 25.7332
+basin 51.4074 30.6792
+basin 51.0309 33.4146
+basin 51.2822 33.9970
+basin 51.2229 37.6488
+basin 51.2256 37.6765
+basin 51.2146 37.7988
+basin 51.2997 39.2039
+basin 50.5501 42.7139
+basin 51.0874 47.2026
+basin 51.1637 51.3194
+basin 50.9071 70.8575
+basin 50.8860 71.3315
+basin 50.0178 9.0245
+basin 49.6647 25.4931
+basin 49.6896 27.0463
+basin 49.8762 37.0024
+basin 50.4593 47.5124
+basin 49.9277 48.0399
+basin 49.5725 50.0085
+basin 50.1062 52.4459
+basin 49.9523 57.3110
+basin 49.8398 71.3338
+basin 49.9388 73.2252
+basin 49.8057 111.4168
+basin 49.7584 129.6741
+basin 48.5786 6.3563
+basin 48.7839 8.0169
+basin 48.9050 8.1362
+basin 48.9651 8.1925
+basin 49.2623 8.4202
+basin 48.5770 10.6210
+basin 49.0472 14.3806
+basin 49.4210 17.3320
+basin 49.4044 27.5569
+basin 49.2805 28.1662
+basin 48.7246 29.3203
+basin 49.4550 32.8813
+basin 49.2727 33.2854
+basin 49.0591 33.5445
+basin 48.5026 34.0747
+basin 48.5411 35.2665
+basin 48.5096 43.5283
+basin 49.1105 45.0074
+basin 49.1409 45.0145
+basin 49.1335 45.0156
+basin 49.1337 45.0406
+basin 49.2340 49.6642
+basin 48.5245 68.7584
+basin 48.5592 118.7140
+basin 48.9703 126.0661
+basin 49.0257 130.0990
+basin 48.6181 135.1656
+basin 47.6932 18.2861
+basin 47.7166 19.6825
+basin 47.6149 21.0623
+basin 47.6280 21.0710
+basin 47.6109 21.0859
+basin 47.6385 21.0929
+basin 47.9797 21.9556
+basin 48.4008 29.3438
+basin 48.1983 33.5548
+basin 47.5120 34.5502
+basin 47.9527 37.1918
+basin 48.0019 37.2769
+basin 48.1493 37.5064
+basin 48.4218 38.1807
+basin 47.5913 41.3686
+basin 47.5018 41.9596
+basin 48.4046 44.5150
+basin 48.4042 44.5387
+basin 48.4001 44.5599
+basin 48.4312 44.6888
+basin 47.5102 47.0554
+basin 47.9415 53.3732
+basin 47.7670 73.9787
+basin 47.5764 123.6434
+basin 48.2006 123.9527
+basin 47.9891 125.3280
+basin 47.6319 125.7054
+basin 47.5037 126.4580
+basin 48.0435 126.6772
+basin 47.6566 127.1575
+basin 47.5380 127.2929
+basin 46.8161 18.5857
+basin 46.7715 20.0837
+basin 47.3777 20.3322
+basin 46.8035 20.3591
+basin 47.3159 20.5870
+basin 47.0894 20.7542
+basin 47.2369 20.8161
+basin 47.2336 20.8296
+basin 47.2617 20.8802
+basin 46.8907 21.0627
+basin 46.6432 21.0799
+basin 46.6318 21.1345
+basin 46.6571 21.4329
+basin 46.5077 21.4574
+basin 46.5150 21.4654
+basin 47.3828 27.3389
+basin 46.5072 30.1108
+basin 47.3168 31.7443
+basin 46.5254 32.5688
+basin 46.6534 33.1459
+basin 46.6966 33.7120
+basin 47.3252 37.8151
+basin 47.0601 39.3282
+basin 47.1523 39.5280
+basin 47.0974 39.5576
+basin 47.4964 41.1669
+basin 47.4946 41.9408
+basin 46.7304 48.2024
+basin 46.6152 53.2902
+basin 47.4920 64.0404
+basin 47.2231 68.6094
+basin 46.6602 85.9556
+basin 46.7944 124.6027
+basin 47.0669 124.7035
+basin 46.5533 124.7712
+basin 46.7811 125.0180
+basin 47.2395 126.5281
+basin 46.8942 126.9664
+basin 46.6966 127.8039
+basin 46.8883 131.4084
+basin 46.8613 131.6559
+basin 46.5995 131.6955
+basin 45.6531 17.1164
+basin 45.6281 18.0573
+basin 45.6318 18.8561
+basin 46.0647 18.8821
+basin 46.0371 19.9459
+basin 46.3189 20.1001
+basin 46.3436 20.1569
+basin 45.6793 21.3993
+basin 46.4561 32.2734
+basin 46.1628 33.3194
+basin 46.0172 33.6469
+basin 45.9213 33.7553
+basin 46.0568 33.8855
+basin 45.7815 34.4509
+basin 45.5656 37.7206
+basin 45.5574 37.7258
+basin 45.5803 37.7432
+basin 45.5618 37.7747
+basin 45.6845 38.0286
+basin 45.8627 38.0786
+basin 45.9367 38.1409
+basin 46.0430 38.6626
+basin 45.5553 41.8007
+basin 46.2852 44.4413
+basin 46.1596 48.1075
+basin 46.1433 48.3417
+basin 46.2820 53.4206
+basin 46.1030 54.5694
+basin 46.0660 54.6611
+basin 46.0719 54.6956
+basin 46.4523 75.4692
+basin 46.4826 81.1809
+basin 46.4844 81.3691
+basin 46.2374 123.1328
+basin 46.0360 123.5600
+basin 46.2851 124.1738
+basin 45.8863 124.5226
+basin 45.7545 124.5383
+basin 45.6676 124.7508
+basin 45.9389 124.8987
+basin 46.3869 125.0452
+basin 46.3650 125.0581
+basin 46.3766 125.0588
+basin 46.4693 125.1008
+basin 46.4751 125.1320
+basin 45.6426 125.2513
+basin 45.5110 126.0626
+basin 45.7608 128.9023
+basin 46.2984 130.6800
+basin 45.8133 131.0618
+basin 45.8350 132.4569
+basin 45.5645 133.1220
+basin 44.5220 -123.3465
+basin 45.4246 -123.1285
+basin 45.2860 -118.0298
+basin 44.7899 -108.7365
+basin 44.7062 -89.9327
+basin 45.4577 -0.9857
+basin 44.5115 12.2563
+basin 44.9156 17.7659
+basin 45.1392 17.7807
+basin 45.1403 17.8976
+basin 45.4423 19.5470
+basin 45.2539 20.8385
+basin 45.3350 21.1697
+basin 45.4370 27.5637
+basin 45.4328 27.5916
+basin 45.4386 27.6049
+basin 45.3949 29.0054
+basin 45.1319 29.4477
+basin 45.3734 35.8236
+basin 45.3344 37.1572
+basin 45.3106 37.3594
+basin 45.4690 37.7537
+basin 45.4513 37.7653
+basin 44.9286 39.1239
+basin 45.0728 42.3582
+basin 44.7395 43.5623
+basin 44.6488 44.0413
+basin 44.6853 45.0892
+basin 45.2209 55.3043
+basin 44.9767 65.0431
+basin 44.9439 65.0942
+basin 44.9894 65.1016
+basin 44.9613 69.5024
+basin 45.1858 71.8934
+basin 44.9066 76.1380
+basin 44.8446 76.1634
+basin 44.9951 76.1845
+basin 44.9065 76.2818
+basin 44.9198 76.3128
+basin 44.6935 76.6973
+basin 44.6720 76.7111
+basin 44.6442 76.7216
+basin 44.5694 76.7696
+basin 44.6571 76.7725
+basin 44.5543 76.7887
+basin 44.6277 76.7972
+basin 44.5881 76.8305
+basin 44.5634 76.8325
+basin 44.6342 76.8477
+basin 44.6326 76.8699
+basin 44.5988 113.7492
+basin 45.2556 116.5245
+basin 45.2494 123.2819
+basin 45.2269 124.4257
+basin 45.2760 124.4273
+basin 45.2653 124.4929
+basin 44.8721 126.7604
+basin 44.7194 126.8976
+basin 44.8356 126.9103
+basin 44.8723 126.9720
+basin 45.2906 132.7915
+basin 44.6660 132.8892
+basin 44.0646 -123.2682
+basin 44.0423 -116.9998
+basin 44.3556 -90.0493
+basin 44.2260 -89.7104
+basin 44.3182 12.2760
+basin 44.2329 42.2831
+basin 44.1951 46.9391
+basin 43.7201 47.1978
+basin 43.6489 47.4191
+basin 43.7227 77.4041
+basin 43.6482 77.8255
+basin 43.6430 77.8385
+basin 43.9937 124.3769
+basin 43.5141 125.7379
+basin 44.3286 126.2402
+basin 44.4981 135.6858
+basin 43.0946 -115.6993
+basin 42.7622 -111.5593
+basin 42.7593 -111.5469
+basin 42.6206 27.6246
+basin 43.1178 58.3429
+basin 43.3646 122.0695
+basin 42.7932 122.4376
+basin 43.3578 132.3115
+basin 42.1006 -121.8265
+basin 42.1998 -121.7646
+basin 41.7450 -111.8900
+basin 42.4106 27.3796
+basin 41.7808 85.9949
+basin 41.6559 86.1660
+basin 41.9403 86.7105
+basin 40.9123 -120.5780
+basin 40.8831 -117.1614
+basin 40.7545 -115.9147
+basin 40.9307 -112.7317
+basin 40.5012 -111.4540
+basin 41.1224 -100.7205
+basin 40.6538 -91.2021
+basin 40.5830 0.6795
+basin 40.9564 21.4121
+basin 40.6485 71.4945
+basin 40.7384 71.5485
+basin 40.7344 71.5669
+basin 40.7184 80.9094
+basin 40.7267 81.0624
+basin 40.8574 107.4163
+basin 40.5382 108.7481
+basin 41.1993 122.1354
+basin 40.8598 140.2895
+basin 40.2649 -109.9498
+basin 39.5847 -75.6024
+basin 39.5441 -74.7449
+basin 39.6877 22.5873
+basin 39.6865 22.6053
+basin 39.6397 22.6122
+basin 39.5579 22.7119
+basin 39.5515 22.7168
+basin 40.4089 32.3623
+basin 39.7561 44.7531
+basin 39.8255 49.2359
+basin 39.5668 77.2900
+basin 40.4583 107.2132
+basin 39.6635 116.8203
+basin 39.5060 117.2916
+basin 39.8280 117.3225
+basin 39.8352 117.3347
+basin 39.8367 117.3464
+basin 39.8189 117.3705
+basin 39.6132 118.4288
+basin 40.0297 121.8449
+basin 40.0321 121.8552
+basin 40.0557 121.8979
+basin 40.3352 122.1443
+basin 40.3489 122.1698
+basin 39.5537 122.7090
+basin 39.6163 122.9147
+basin 40.0148 123.9206
+basin 39.5505 125.1190
+basin 38.6552 -121.7163
+basin 38.5936 -121.6712
+basin 38.9793 -111.8652
+basin 39.2158 26.2528
+basin 39.3726 49.1229
+basin 39.3874 49.2734
+basin 39.3554 49.3191
+basin 39.4078 49.3277
+basin 39.3454 49.3412
+basin 38.7561 77.5551
+basin 38.9257 77.8246
+basin 38.5808 91.2989
+basin 38.5525 91.3705
+basin 38.5461 91.3899
+basin 38.5434 91.4251
+basin 38.8843 93.1778
+basin 39.3951 102.8175
+basin 39.3890 104.8517
+basin 38.9527 116.0015
+basin 38.8392 116.9666
+basin 39.1020 117.0265
+basin 39.1035 117.0432
+basin 38.8199 117.1931
+basin 39.2927 117.2812
+basin 39.4232 117.3639
+basin 39.2081 117.3723
+basin 38.8050 117.3924
+basin 39.3144 117.4072
+basin 39.3462 117.4340
+basin 39.4984 121.2393
+basin 39.0856 121.6472
+basin 39.3085 121.6886
+basin 39.3332 122.3214
+basin 38.7439 125.4410
+basin 38.2204 -122.5723
+basin 37.7783 -122.3035
+basin 38.4386 -121.4819
+basin 37.9316 -121.3432
+basin 38.3755 -87.7408
+basin 37.7024 59.1224
+basin 37.6980 59.1368
+basin 37.9126 68.7653
+basin 37.8928 68.8476
+basin 38.4473 77.0385
+basin 37.6286 84.2041
+basin 38.4126 90.0574
+basin 38.0876 90.9121
+basin 38.1050 90.9657
+basin 38.4920 91.6086
+basin 38.0770 94.1339
+basin 38.2858 94.1512
+basin 38.3262 94.2355
+basin 37.8393 95.1441
+basin 37.8194 95.1615
+basin 37.9686 96.9763
+basin 37.6009 116.7628
+basin 38.1082 116.8591
+basin 37.8668 117.5093
+basin 37.6448 117.6051
+basin 37.6464 117.6202
+basin 37.7488 117.6431
+basin 37.9125 117.6768
+basin 37.6907 118.1645
+basin 37.5507 118.1954
+basin 37.7909 118.2578
+basin 37.7641 118.2633
+basin 37.8808 118.2643
+basin 37.5022 118.4122
+basin 37.5950 118.4772
+basin 37.8802 118.5624
+basin 37.8420 118.5720
+basin 37.5340 118.6207
+basin 37.7981 118.6270
+basin 37.6275 118.6619
+basin 37.6579 118.6958
+basin 37.5917 118.7099
+basin 37.6067 118.7537
+basin 37.8892 118.8908
+basin 38.0953 118.9253
+basin 38.1333 125.4293
+basin 37.9951 125.8000
+basin 37.7836 126.2277
+basin 38.3668 141.1464
+basin 36.6621 -121.7182
+basin 36.7903 -119.7386
+basin 37.0050 -112.5436
+basin 37.0438 -90.1071
+basin 37.2568 -6.9793
+basin 36.8427 -6.3366
+basin 36.8833 -6.3286
+basin 36.8907 10.2856
+basin 37.4327 22.3694
+basin 37.2519 49.5446
+basin 36.5549 52.2448
+basin 36.6586 52.7992
+basin 36.6616 53.0462
+basin 36.7548 53.0888
+basin 36.8150 53.3254
+basin 36.7363 53.3769
+basin 36.8171 53.3871
+basin 36.7465 53.5412
+basin 36.7721 53.5417
+basin 36.7378 53.6109
+basin 36.7492 53.6488
+basin 36.7651 53.7928
+basin 37.3572 54.5057
+basin 37.1106 54.5210
+basin 37.3782 54.5379
+basin 37.3706 54.5534
+basin 36.9793 54.5667
+basin 37.3972 54.6008
+basin 37.1976 54.7158
+basin 37.2592 97.4172
+basin 36.9613 98.2230
+basin 37.3762 115.3671
+basin 37.0076 116.0474
+basin 36.5985 116.1583
+basin 36.9097 116.2191
+basin 36.8320 116.2210
+basin 37.3305 116.4229
+basin 37.3245 116.5169
+basin 36.6561 116.8072
+basin 36.7653 116.9966
+basin 37.3751 117.8251
+basin 37.2239 117.9150
+basin 37.3111 117.9439
+basin 37.3108 117.9510
+basin 37.4130 118.0835
+basin 37.2737 118.1307
+basin 37.1184 118.1566
+basin 37.3444 118.5016
+basin 37.2293 118.5100
+basin 37.4182 118.5683
+basin 37.2342 118.6708
+basin 37.2069 118.7018
+basin 37.4951 118.7027
+basin 37.1323 118.7107
+basin 37.3480 126.6367
+basin 37.3700 126.6755
+basin 36.9212 126.8628
+basin 36.2894 -119.6500
+basin 35.6698 -117.6407
+basin 35.8972 -89.9409
+basin 36.2827 -80.0421
+basin 36.4768 -79.1103
+basin 35.7056 -78.1534
+basin 35.6836 -77.1994
+basin 35.8563 -76.6450
+basin 36.0512 120.1965
+basin 35.9549 126.5260
+basin 35.9398 126.5538
+basin 35.9484 126.6265
+basin 35.8776 126.6615
+basin 35.9146 140.5533
+basin 35.0387 -117.7346
+basin 34.8699 -91.9466
+basin 34.6996 -91.9063
+basin 34.7646 -91.8658
+basin 34.9631 -91.7207
+basin 34.9449 -91.6958
+basin 34.5197 -91.6855
+basin 34.9508 -91.6774
+basin 34.5717 -91.6693
+basin 34.5071 -91.6352
+basin 34.7047 -91.6349
+basin 34.7682 -91.4705
+basin 34.7650 -91.4558
+basin 34.7159 -90.6067
+basin 34.6094 -90.2772
+basin 34.8393 -85.8368
+basin 35.4377 -77.3146
+basin 35.3666 -76.7799
+basin 34.5982 -2.9217
+basin 35.4394 115.5941
+basin 35.0992 126.1117
+basin 34.5665 126.7614
+basin 34.6384 126.9732
+basin 34.5285 126.9768
+basin 34.8513 127.6355
+basin 34.9031 127.7745
+basin 35.0024 136.8067
+basin 34.6998 137.2419
+basin 33.8032 -106.8786
+basin 34.0664 -96.5290
+basin 33.9904 -95.1171
+basin 33.7793 -94.1826
+basin 34.0860 -93.0465
+basin 34.2642 -91.9642
+basin 34.2329 -91.9169
+basin 34.2770 -91.5609
+basin 34.3806 -91.5568
+basin 33.8773 -91.3993
+basin 33.7350 -91.3393
+basin 33.6977 -91.2825
+basin 33.7221 -90.7073
+basin 33.7921 -90.7021
+basin 33.7168 -90.6998
+basin 33.5720 -90.5974
+basin 33.7747 -90.5416
+basin 33.6767 -90.5221
+basin 34.3292 -90.2639
+basin 34.3130 -90.1279
+basin 33.6164 44.4610
+basin 34.0283 80.6806
+basin 34.3771 115.6049
+basin 34.2774 116.9993
+basin 34.2460 117.3115
+basin 34.1781 117.3226
+basin 34.0820 117.5007
+basin 33.6563 118.5763
+basin 34.1935 120.2375
+basin 34.4691 126.8968
+basin 33.6630 130.3999
+basin 34.4933 135.3774
+basin 32.8948 -115.5223
+basin 32.8875 -115.5221
+basin 33.3650 -112.8649
+basin 33.3386 -112.8625
+basin 32.9834 -110.8118
+basin 33.0372 -109.3399
+basin 33.0451 -109.3386
+basin 33.3285 -91.7410
+basin 33.0172 -91.5776
+basin 32.7805 -90.9961
+basin 33.3081 -90.5481
+basin 33.2234 -90.5369
+basin 32.9312 -90.5239
+basin 32.8423 -90.4719
+basin 33.4502 -90.4431
+basin 33.3090 -90.3583
+basin 32.9391 -88.3499
+basin 32.8043 -88.1825
+basin 32.7769 -87.9473
+basin 32.8158 -87.7811
+basin 32.6506 -87.6021
+basin 32.5274 -87.5560
+basin 33.3711 -79.3137
+basin 33.4115 11.0607
+basin 32.5499 44.3794
+basin 33.0165 44.9741
+basin 32.6184 73.5337
+basin 32.9672 85.7479
+basin 32.8091 110.9329
+basin 32.5581 116.7398
+basin 33.0770 118.2732
+basin 33.2218 118.5794
+basin 32.9707 119.0308
+basin 33.0939 119.1174
+basin 33.1052 119.1241
+basin 33.0290 119.4570
+basin 33.0333 119.4775
+basin 33.3471 119.5724
+basin 32.5894 120.9211
+basin 33.1492 130.1818
+basin 32.3924 -114.8263
+basin 32.3534 -91.9425
+basin 31.5280 -91.6537
+basin 32.2225 -88.0202
+basin 32.4203 35.5408
+basin 32.0140 47.0594
+basin 31.7782 47.5744
+basin 31.7299 48.9932
+basin 31.6360 54.3444
+basin 32.0683 92.1085
+basin 32.4925 115.9752
+basin 32.3612 117.6170
+basin 31.6684 118.2473
+basin 32.1605 118.4716
+basin 32.3447 118.7008
+basin 31.8291 119.0227
+basin 30.7786 -91.6056
+basin 30.7255 -91.3920
+basin 30.8228 29.5180
+basin 31.1399 29.9141
+basin 31.1875 29.9749
+basin 31.1369 34.7494
+basin 30.7246 46.6283
+basin 30.8426 47.2012
+basin 30.5867 47.6161
+basin 31.2022 48.4432
+basin 30.5274 49.1288
+basin 30.8090 114.0054
+basin 30.8236 114.0629
+basin 31.1645 117.3978
+basin 31.1738 117.4107
+basin 30.7764 117.7306
+basin 30.8681 117.7450
+basin 31.0296 120.8457
+basin 30.9293 121.9600
+basin 30.1412 -94.9993
+basin 29.8694 -94.9656
+basin 29.8849 -94.9565
+basin 29.6956 -94.2212
+basin 29.8594 -94.1021
+basin 30.3443 -94.0508
+basin 29.8508 -93.9982
+basin 29.9010 -93.9449
+basin 29.7443 -93.8480
+basin 30.1796 -91.7122
+basin 29.8373 -91.7109
+basin 29.5976 -90.3166
+basin 29.9762 -89.9682
+basin 30.0603 -89.9182
+basin 30.0107 -89.5198
+basin 30.4521 -82.9201
+basin 30.1331 -82.0510
+basin 30.1495 -82.0388
+basin 30.4590 49.0843
+basin 30.2318 71.4053
+basin 30.0615 71.9433
+basin 30.2597 75.1650
+basin 29.9610 76.8267
+basin 30.4624 85.4963
+basin 30.2673 93.4555
+basin 30.0075 111.8845
+basin 29.6166 111.9633
+basin 30.3784 112.0545
+basin 29.6879 112.2066
+basin 29.6787 112.2109
+basin 29.8534 112.2992
+basin 29.9194 112.3062
+basin 29.8280 113.7014
+basin 30.3913 113.9111
+basin 30.1964 114.7298
+basin 29.8347 115.2749
+basin 29.8266 115.2936
+basin 29.9462 116.6692
+basin 30.3010 117.0311
+basin 30.2455 121.0321
+basin 30.2864 121.1144
+basin 30.3186 121.2284
+basin 30.3354 121.2960
+basin 29.5280 121.4997
+basin 29.9402 121.8299
+basin 29.5296 121.9481
+basin 29.5321 121.9629
+basin 30.0528 122.2674
+basin 28.7349 -96.9790
+basin 28.6753 -96.9446
+basin 28.5204 -96.7755
+basin 28.5089 -96.7626
+basin 28.6825 -96.1761
+basin 29.2604 -95.8857
+basin 29.2568 -95.8319
+basin 29.1264 -95.5800
+basin 29.2785 -95.3043
+basin 29.2663 -95.2109
+basin 29.2979 -95.1970
+basin 29.4383 -94.9733
+basin 28.9847 -82.7064
+basin 28.9815 -82.6902
+basin 28.9899 -82.6892
+basin 28.9863 -82.6818
+basin 28.6640 -82.0178
+basin 28.7359 21.3940
+basin 29.3679 75.8678
+basin 29.3612 75.8681
+basin 29.0946 112.0251
+basin 28.8087 112.0410
+basin 29.3591 112.2664
+basin 28.7778 112.4373
+basin 29.3942 112.5189
+basin 28.7860 112.6768
+basin 29.1180 112.9981
+basin 29.1053 113.0061
+basin 29.0338 115.7759
+basin 28.8434 116.1563
+basin 29.1274 116.3338
+basin 28.9102 116.5244
+basin 29.2988 116.6355
+basin 28.8865 116.7100
+basin 29.3987 121.9248
+basin 27.9115 -114.1299
+basin 27.9752 -110.8653
+basin 28.4774 -100.6809
+basin 28.0088 -97.1673
+basin 27.6280 -82.5238
+basin 27.8771 -82.3800
+basin 27.8728 -82.3796
+basin 27.7132 -82.1305
+basin 28.1577 -82.1299
+basin 28.1643 -82.1285
+basin 27.8613 -82.0467
+basin 27.8134 -82.0340
+basin 27.6349 -82.0331
+basin 27.8138 -82.0253
+basin 27.5650 -82.0125
+basin 27.5690 -81.9400
+basin 27.7737 -81.9314
+basin 27.8436 -81.9195
+basin 27.7672 -81.9180
+basin 27.8538 -81.9162
+basin 27.8823 -81.8809
+basin 27.7989 -81.8571
+basin 27.6967 -81.7746
+basin 27.5934 -81.3540
+basin 28.4820 -81.1564
+basin 27.7900 -80.7239
+basin 27.5558 -80.6706
+basin 27.6816 -80.6675
+basin 27.8846 -80.6468
+basin 27.5289 -80.4688
+basin 27.5170 -80.4671
+basin 27.7814 -80.4587
+basin 27.8310 41.8848
+basin 27.8731 67.7845
+basin 28.0649 72.9871
+basin 28.1163 73.2374
+basin 28.3572 115.7961
+basin 27.9555 121.0827
+basin 26.8649 -82.2018
+basin 26.7902 -81.9303
+basin 26.7960 -81.7823
+basin 26.7953 -81.7653
+basin 26.5003 -80.6765
+basin 27.0434 -80.5905
+basin 27.2161 -80.4856
+basin 26.7914 -80.1353
+basin 26.5388 -78.7768
+basin 27.2410 33.7580
+basin 27.3126 71.2292
+basin 26.5627 80.1082
+basin 26.8350 81.0433
+basin 26.9438 94.5366
+basin 26.9922 94.6335
+basin 27.0267 112.7796
+basin 26.9227 115.0469
+basin 26.6902 119.6265
+basin 27.1841 120.3635
+basin 27.2080 120.4634
+basin 25.7239 -109.0790
+basin 25.6415 -109.0781
+basin 26.1014 -97.7844
+basin 25.9948 -97.3441
+basin 26.4742 -81.7707
+basin 26.4621 -81.7112
+basin 26.2872 -81.6782
+basin 26.2763 -81.6619
+basin 26.2065 -81.6130
+basin 26.3572 -81.5656
+basin 26.2683 -81.5058
+basin 25.7207 -80.4891
+basin 25.6939 -80.4871
+basin 25.9470 -80.4265
+basin 25.6380 -80.4105
+basin 25.6303 -80.4101
+basin 25.8343 -80.3970
+basin 25.7887 -80.3968
+basin 25.9174 -80.3744
+basin 25.9098 -80.3637
+basin 25.8609 -80.3634
+basin 26.0866 -80.2227
+basin 26.1776 -80.1771
+basin 26.2099 50.0401
+basin 25.5320 119.5953
+basin 25.3686 -108.6172
+basin 25.3944 -80.4562
+basin 25.3850 -80.4479
+basin 25.1799 49.3396
+basin 24.8019 49.3712
+basin 24.9678 51.5875
+basin 24.6995 67.5066
+basin 24.7352 67.5159
+basin 25.4490 68.3252
+basin 25.4267 68.3307
+basin 24.6066 68.4291
+basin 24.9365 85.7682
+basin 25.1260 85.9271
+basin 24.7393 89.5556
+basin 24.9595 92.3609
+basin 25.0044 103.7111
+basin 24.9816 103.7305
+basin 24.5584 118.3424
+basin 24.7999 118.6512
+basin 25.1006 118.9013
+basin 25.2538 118.9042
+basin 25.2695 119.0370
+basin 25.1253 119.0748
+basin 25.1870 119.0992
+basin 24.1630 -75.3891
+basin 24.3591 33.0116
+basin 24.0515 47.3194
+basin 24.1193 52.8274
+basin 24.4788 54.4799
+basin 24.0686 89.0019
+basin 23.6789 90.4533
+basin 24.0338 114.7302
+basin 23.7306 117.3558
+basin 22.8221 -105.9135
+basin 22.7918 -105.8529
+basin 22.9585 70.0750
+basin 22.5350 70.1468
+basin 22.8561 70.3650
+basin 22.9905 70.5409
+basin 23.2456 77.3494
+basin 22.6537 88.5687  fish ponds east of Kolkata
+basin 22.5810 88.6421  fish ponds east of Kolkata
+basin 22.6544 91.2657
+basin 23.4255 112.6829
+basin 23.3182 113.1462
+basin 23.4432 116.4415
+basin 22.1243 -105.3956
+basin 22.3233 -81.0208
+basin 22.3073 -81.0113
+basin 22.2160 -78.5622
+basin 22.3444 68.9760
+basin 22.4172 69.7118
+basin 21.8290 72.1694
+basin 21.8784 72.1976
+basin 21.7223 72.2248
+basin 21.5197 80.9201
+basin 22.1878 88.0576
+basin 22.1831 88.6849
+basin 21.1798 -97.4300
+basin 20.5926 -87.1706
+basin 21.4840 -77.5707
+basin 20.7074 -75.2307
+basin 21.3206 72.6380
+basin 21.1781 72.7036
+basin 20.1691 -76.9702
+basin 20.1828 85.8494
+basin 20.3050 86.6586
+basin 18.7128 -103.7489
+basin 18.9200 -98.1988
+basin 19.3530 37.3037
+basin 18.6660 55.7762
+basin 18.6827 84.4167
+basin 18.6763 84.4228
+basin 18.8943 96.2670
+basin 18.9396 96.4240
+basin 18.0283 -91.9651
+basin 17.7117 95.5759
+basin 17.8759 98.7777
+basin 16.5011 -88.4316
+basin 16.6114 -88.3928
+basin 16.7719 -88.3433
+basin 16.7686 -88.3379
+basin 17.0803 -88.3059
+basin 17.0115 -88.2698
+basin 17.0021 79.6375
+basin 16.5977 81.0558  fish ponds west of Kolleru
+basin 17.0435 82.1835
+basin 17.0519 82.1913
+basin 16.9120 94.6904
+basin 16.9280 95.3753
+basin 16.9738 95.3806
+basin 17.2290 95.4549
+basin 17.2069 95.4574
+basin 16.9714 95.4616
+basin 17.0693 95.5577
+basin 17.2789 95.7226
+basin 17.4608 95.8076
+basin 17.1283 95.8124
+basin 16.9560 96.2820
+basin 17.3431 102.5765
+basin 16.7162 107.4062
+basin 15.8337 -3.6700
+basin 16.1169 32.6852
+basin 15.9446 77.1523
+basin 15.8493 80.3543
+basin 16.4004 81.0784
+basin 15.8037 99.7464
+basin 15.7630 120.5299
+basin 14.8510 42.9672
+basin 14.6846 77.6349
+basin 14.5714 102.9904
+basin 13.9595 -91.2860
+basin 14.4060 80.1686
+basin 14.1087 99.9145
+basin 14.0311 100.7172
+basin 14.0463 100.7259
+basin 13.9644 100.7650
+basin 14.0495 101.2637
+basin 13.9691 101.3846
+basin 14.0237 102.6344
+basin 13.7412 122.1403
+basin 12.6535 101.1636
+basin 13.4320 103.7909
+basin 13.4308 103.9068
+basin 13.0719 109.3295
+basin 11.4296 -68.8843
+basin 11.2173 104.7224
+basin 10.6029 105.6445
+basin 10.5744 106.1327
+basin 11.2977 108.7557
+basin 10.4766 -85.4028
+basin 10.1019 -64.7315
+basin 10.0024 29.4332
+basin 9.5117 76.4002
+basin 9.5631 76.4361
+basin 9.5184 76.4385
+basin 9.4212 77.4696
+basin 8.9805 80.1867
+basin 7.2746 -58.5286
+basin 7.2928 81.6594
+basin 7.4298 125.6633
+basin 7.4179 125.6741
+basin 6.2837 81.2307
+basin 2.8715 101.6167
+basin 1.1881 -79.0447
+basin 0.8800 -59.2960
+basin 1.3132 -50.4986
+basin -2.4915 -80.5625
+basin -2.4011 -79.7319
+basin -1.6760 -56.4442
+basin -1.6865 -56.4285
+basin -3.4789 -80.3013
+basin -2.6907 -80.0645
+basin -2.5424 -79.8397
+basin -2.7729 -79.7681
+basin -2.9268 -41.4344
+basin -3.4209 -39.1139
+basin -3.4096 -39.0977
+basin -2.9209 40.1516
+basin -5.0984 -36.6547
+basin -5.6220 -35.3228
+basin -6.1427 -35.1516
+basin -7.9553 -40.3237
+basin -7.5125 -35.5932
+basin -7.9049 -35.3814
+basin -8.6390 118.3683
+basin -9.5290 -40.3265
+basin -11.1207 -37.2063
+basin -12.1311 26.4146
+basin -12.3627 130.9086
+basin -12.2007 136.7453
+basin -13.0607 -39.2927
+basin -13.2335 -38.9574
+basin -12.7668 -38.3406
+basin -12.8512 132.5250
+basin -14.0320 -66.6614
+basin -13.8793 -66.3866
+basin -13.5289 -65.2326
+basin -13.5446 -65.0437
+basin -14.2611 27.7319
+basin -13.9769 136.4319
+basin -14.8636 -66.3576
+basin -15.1508 -65.6695
+basin -14.8912 -65.6324
+basin -14.5092 -65.1801
+basin -14.6931 -65.1032
+basin -14.8278 -65.0795
+basin -14.8871 -64.8744
+basin -16.1117 -64.9898
+basin -15.9971 -55.9126
+basin -15.6944 -38.9697
+basin -16.5969 44.4716
+basin -17.7403 -63.1288
+basin -17.9083 139.8228
+basin -19.3005 -57.6190
+basin -18.9113 139.8459
+basin -18.9224 139.8671
+basin -19.1899 146.6002
+basin -19.3253 146.8899
+basin -19.8148 44.5229
+basin -19.8172 44.5273
+basin -20.7784 -70.1719
+basin -21.3361 25.3967
+basin -20.5114 26.0895
+basin -22.3795 -68.7856
+basin -22.1292 -41.4700
+basin -22.1992 -41.4514
+basin -21.8533 140.9072
+basin -21.8046 147.9471
+basin -22.5384 -59.2827
+basin -22.7535 -47.0952
+basin -22.9170 -42.3242
+basin -23.8467 -64.6855
+basin -23.9993 31.1026
+basin -24.3207 149.8192
+basin -23.5965 150.8036
+basin -25.3815 -63.8672
+basin -24.6196 25.9653
+basin -25.5071 -63.6711
+basin -26.0812 -59.0785
+basin -25.5492 135.4081
+basin -26.6713 -57.5559
+basin -26.5099 -56.3116
+basin -26.6411 120.2325
+basin -27.9459 145.7615
+basin -28.4155 148.2657
+basin -28.3715 148.3175
+basin -28.2828 148.3801
+basin -28.1018 148.4321
+basin -28.1699 148.4578
+basin -28.0750 148.4853
+basin -28.1827 148.4903
+basin -28.1480 148.5036
+basin -28.2539 148.5073
+basin -28.0583 148.5445
+basin -28.2382 148.5572
+basin -27.9266 148.5906
+basin -27.8723 148.6024
+basin -27.8481 148.6041
+basin -27.8842 148.6241
+basin -28.1457 148.6266
+basin -27.9073 148.6292
+basin -28.2450 148.7028
+basin -28.0088 148.7062
+basin -28.2114 148.7188
+basin -28.3707 149.6782
+basin -27.7708 150.2503
+basin -27.7326 151.2269
+basin -27.5529 151.3032
+basin -29.1165 -56.8388
+basin -28.9044 147.5580
+basin -28.7078 147.8356
+basin -28.7411 147.9744
+basin -28.6718 148.0286
+basin -28.6963 148.0321
+basin -28.6694 148.0492
+basin -28.5458 148.0807
+basin -28.9428 148.1079
+basin -28.6729 148.1369
+basin -28.5373 148.1562
+basin -28.6057 148.1677
+basin -28.6588 148.2117
+basin -28.5049 148.2206
+basin -29.0056 148.8819
+basin -29.0663 148.9107
+basin -28.9878 148.9146
+basin -28.9112 148.9371
+basin -29.1124 148.9548
+basin -28.9675 148.9632
+basin -29.1038 148.9753
+basin -29.0406 149.0000
+basin -28.9493 149.0039
+basin -29.0199 149.0044
+basin -29.1618 149.0075
+basin -29.1351 149.0203
+basin -29.1059 149.0402
+basin -29.4725 149.0462
+basin -28.9529 149.0490
+basin -28.9914 149.0691
+basin -29.0907 149.0744
+basin -28.9023 149.0748
+basin -28.8600 149.0833
+basin -28.9615 149.0954
+basin -28.8792 149.0987
+basin -29.0534 149.1278
+basin -28.7428 149.1713
+basin -28.7347 149.1815
+basin -28.6894 149.2148
+basin -28.7319 149.2236
+basin -28.6200 149.2293
+basin -28.7180 149.2438
+basin -28.7099 149.2589
+basin -29.4213 149.2711
+basin -29.0720 149.2870
+basin -29.0765 149.3168
+basin -28.6466 149.3247
+basin -28.6301 149.3483
+basin -29.0918 149.3571
+basin -29.1141 149.3697
+basin -29.0963 149.3733
+basin -28.5890 149.3853
+basin -29.0528 149.3935
+basin -29.3696 149.4125
+basin -28.5963 149.4201
+basin -29.0958 149.4396
+basin -29.1329 149.4553
+basin -29.1061 149.4583
+basin -28.6396 149.4764
+basin -29.1025 149.4896
+basin -28.6008 149.4960
+basin -28.5648 149.4965
+basin -28.5241 149.5120
+basin -28.5202 149.5539
+basin -28.6574 149.5557
+basin -28.5929 149.5578
+basin -28.5620 149.5606
+basin -29.1762 149.5718
+basin -29.1503 149.5808
+basin -29.1278 149.5934
+basin -28.5547 149.5941
+basin -29.4085 149.5984
+basin -28.5989 149.6006
+basin -28.6408 149.6062
+basin -28.5220 149.6090
+basin -28.6368 149.6224
+basin -29.3692 149.6224
+basin -29.2360 149.6290
+basin -28.5886 149.6492
+basin -28.5364 149.6518
+basin -28.6915 149.6540
+basin -29.1670 149.6576
+basin -28.6914 149.6647
+basin -28.5867 149.6952
+basin -28.6030 149.7017
+basin -28.6929 149.7048
+basin -28.5566 149.7067
+basin -28.6454 149.7204
+basin -29.2496 149.7271
+basin -29.3120 149.7306
+basin -28.7077 149.7348
+basin -28.5011 149.7583
+basin -29.3101 149.7585
+basin -28.6500 149.7625
+basin -28.6018 149.7806
+basin -28.6455 149.7828
+basin -28.5771 149.8219
+basin -29.2574 149.8623
+basin -29.3280 149.8644
+basin -28.5566 149.8729
+basin -28.5727 149.8816
+basin -29.2817 149.8916
+basin -28.6806 149.9023
+basin -28.5190 149.9113
+basin -28.5966 149.9188
+basin -28.6288 149.9275
+basin -28.6723 149.9319
+basin -28.5157 149.9421
+basin -28.6048 149.9441
+basin -28.6702 149.9472
+basin -28.5352 149.9496
+basin -28.6224 149.9918
+basin -28.5163 149.9981
+basin -28.5977 150.0196
+basin -28.5937 150.0395
+basin -28.5621 150.0562
+basin -28.6224 150.0581
+basin -28.5675 150.0811
+basin -28.6260 150.1001
+basin -28.5954 150.1206
+basin -28.6360 150.2659
+basin -28.6544 150.5134
+basin -28.9195 150.6010
+basin -29.4603 153.3126
+basin -29.9607 -51.0797
+basin -30.4449 136.8257
+basin -30.1329 145.7483
+basin -30.1468 145.8904
+basin -30.1795 145.8941
+basin -29.9758 146.4476
+basin -30.1577 147.3719
+basin -30.4677 147.6480
+basin -30.0538 148.1696
+basin -29.8403 148.3736
+basin -29.7997 148.4174
+basin -29.6563 148.4648
+basin -30.2710 148.7011
+basin -29.9624 148.7467
+basin -29.9524 148.7481
+basin -29.9786 148.7747
+basin -29.6315 148.8414
+basin -29.5714 148.8695
+basin -29.6698 148.9377
+basin -29.6778 149.0990
+basin -29.5002 149.2115
+basin -30.2200 149.2809
+basin -29.7355 149.2810
+basin -29.9453 149.3945
+basin -29.7553 149.3964
+basin -29.7446 149.4286
+basin -29.5777 149.4957
+basin -29.6847 149.5000
+basin -29.6557 149.5743
+basin -30.6516 115.4131
+basin -31.4585 119.5086
+basin -30.7474 121.5419
+basin -30.6665 147.0024
+basin -32.0124 133.0477
+basin -31.5306 147.8053
+basin -32.8330 -68.5506
+basin -33.0676 -68.3539
+basin -32.9098 19.8345
+basin -32.7999 142.2682
+basin -34.2082 -62.7759
+basin -34.2359 -61.9927
+basin -34.4347 145.1848
+basin -34.4926 145.4468
+basin -34.4087 145.7894
+basin -35.3208 139.3849
+basin -35.0510 142.6361
+basin -34.6241 144.0518
+basin -35.3450 144.1763
+basin -35.3708 144.1969
+basin -34.7141 144.2119
+basin -34.6250 144.2130
+basin -34.6768 144.2676
+basin -34.6553 144.3717
+basin -34.6224 144.3779
+basin -34.5297 144.7293
+basin -35.7002 -63.7211
+basin -36.4612 -61.2843
+basin -35.9331 144.2092
+basin -36.0574 144.5591
+basin -36.2744 144.6672
+basin -36.3118 145.3773
+basin -36.5904 -61.4427
+basin -36.7098 -57.2109
+basin -38.3548 -60.2163
+basin -37.7262 -60.1029
+basin -39.0427 177.5190
+basin -51.4274 -58.4531
+
+# ----------------------------------------------------------------------------------------------------
+# Flats, for flats.rs.
+# ----------------------------------------------------------------------------------------------------
+# Lakes that lie dry only since people take their water, and are no flats.
+starved 29.4 53.9  Bakhtegan
+starved 29.74 53.66  Tashk
+starved 31.37 61.27  Hamun
+starved 45.8 85.95  Manas
+starved 38.51 31.41  Akşehir
+starved -35.61 -69.1  Llancanelo
+
+# ----------------------------------------------------------------------------------------------------
+# Climate and plants, for climate.rs.
+# ----------------------------------------------------------------------------------------------------
+# Rain gauges on small islands, where the grid misses both ways: latitude, longitude, reach in km, mm/year (WMO 1991–2020).
+rain 7.333 134.483 130 3667  Koror, Palau
+rain 7.450 151.833 85 3596  Chuuk
+rain 0.488 72.996 135 2272  Kaadedhdhoo, Maldives
+rain 1.860 73.521 175 2243  Kadhdhoo
+rain 4.194 73.531 185 1983  Hulhulé
+rain 6.743 73.168 159 1767  Hanimaadhoo
+
+# Where the woods end: latitude, longitude, metres.
+woods 44.27 -71.3 1450  Mount Washington
+woods 45.9 -68.92 1150  Katahdin
+woods 48.95 -66 1050  Chic-Chocs
+woods 40.05 -105.62 3500  Front Range
+woods 37.58 -105.48 3600  Blanca Peak
+woods 37.75 -107.5 3600  San Juan Mountains
+woods 35.35 -111.68 3500  San Francisco Peaks
+woods 38.99 -114.31 3350  Wheeler Peak
+woods 43.1 -109.6 3200  Wind River Range
+woods 43.75 -110.8 3000  Teton Range
+woods 48.7 -113.7 2100  Glacier National Park
+woods 51.4 -116.2 2250  Lake Louise
+woods 52.7 -117.9 2150  Jasper
+woods 58 -125 1500  northern Rockies
+woods 63.5 -129.5 1350  Mackenzie Mountains
+woods 67.6 -150.5 750  Brooks Range
+woods 63.2 -150.5 850  Alaska Range
+woods 61.1 -149 600  Chugach Mountains
+woods 58.4 -134.3 800  Juneau
+woods 50.05 -122.9 1850  Whistler
+woods 46.85 -121.75 2000  Mount Rainier
+woods 45.37 -121.7 1950  Mount Hood
+woods 41.41 -122.19 2600  Mount Shasta
+woods 40.49 -121.5 2900  Lassen Peak
+woods 38.85 -120.05 2950  Lake Tahoe
+woods 37.9 -119.25 3250  Yosemite
+woods 36.58 -118.29 3500  Mount Whitney
+woods 34.1 -116.82 3400  San Gorgonio
+woods 37.63 -118.25 3500  White Mountains of California
+woods 47.8 -123.7 1700  Olympic Mountains
+woods 19.1 -99.76 4050  Nevado de Toluca
+woods 19.03 -97.27 4000  Pico de Orizaba
+woods 19.56 -103.61 3950  Nevado de Colima
+woods 15.04 -91.9 3900  Tajumulco
+woods 9.48 -83.49 3300  Chirripó
+woods 6.4 -72.3 3600  El Cocuy
+woods 10.83 -73.69 3300  Santa Marta
+woods 8.58 -71 3200  Mérida
+woods -0.68 -78.44 3700  Cotopaxi
+woods -9.12 -77.6 4000  Huascarán
+woods -13.15 -71.6 3600  Manu
+woods -16.3 -67.85 3600  Yungas
+woods -33.6 -70.2 2250  Maipo
+woods -38.38 -71.58 1720  Lonquimay
+woods -41.2 -71.5 1650  Bariloche
+woods -49.27 -73 1100  Fitz Roy
+woods -50.95 -73 850  Torres del Paine
+woods -54.7 -68.3 600  Ushuaia
+woods 57.08 -3.67 650  Cairngorms
+woods 61.6 8.3 1150  Jotunheimen
+woods 60.1 7.3 1050  Hardangervidda
+woods 68.35 18.7 680  Abisko
+woods 69.6 20.2 400  Lyngen
+woods 67.7 33.7 430  Khibiny
+woods 66.8 65.5 300  Polar Urals
+woods 63.9 59.2 650  Telposiz
+woods 54.52 58.84 1250  Iremel
+woods 49.18 20.05 1600  Tatra Mountains
+woods 51.8 10.62 1120  Brocken
+woods 45.53 2.81 1500  Puy de Sancy
+woods 45.97 7.7 2350  Zermatt
+woods 46.45 9.9 2280  Engadin
+woods 46.85 10.9 2230  Ötztal
+woods 46.45 11.85 2150  Dolomites
+woods 46.38 13.84 1850  Triglav
+woods 44.12 7.4 2300  Mercantour
+woods 42.65 0.3 2300  Pyrenees
+woods 43.2 -4.8 1700  Picos de Europa
+woods 37.06 -3.31 2300  Sierra Nevada
+woods 40.25 -5.3 2050  Gredos
+woods 42.22 9.05 1900  Corsica
+woods 37.75 15 2050  Etna
+woods 42.47 13.56 1900  Gran Sasso
+woods 42.15 23.5 2200  Rila
+woods 40.08 22.35 2450  Olympus
+woods 45.58 24.7 1800  Făgăraș
+woods 43.13 19.03 1950  Durmitor
+woods 35.29 24.06 1700  White Mountains of Crete
+woods 40.07 29.22 2050  Uludağ
+woods 37.8 35.15 2200  Aladağlar
+woods 40.83 41.15 2350  Kaçkar
+woods 43.3 42.4 2400  Elbrus
+woods 42.7 44.5 2400  Kazbek
+woods 36.35 51 2600  Alborz
+woods 30.9 51.45 2800  Dena
+woods 34.3 36.12 2300  Lebanon
+woods 31.06 -7.92 3000  Toubkal
+woods 28.27 -16.64 2200  Teide
+woods 4.21 9.17 2250  Mount Cameroon
+woods 13.25 38.38 3700  Simien
+woods 6.85 39.75 3600  Bale Mountains
+woods 1.12 34.53 3300  Mount Elgon
+woods -0.15 37.31 3300  Mount Kenya
+woods -3.07 37.35 3100  Kilimanjaro
+woods 0.38 29.87 3700  Rwenzori
+woods -29.05 29.4 2000  Drakensberg
+woods -22.2 46.89 2200  Andringitra
+woods -21.09 55.48 2200  Piton des Neiges
+woods -21.24 55.71 1900  Piton de la Fournaise
+woods 27.85 86.75 4050  Khumbu
+woods 28.7 84 4100  Manang
+woods 30.7 79.3 3600  Garhwal
+woods 34.15 75.4 3500  Kashmir
+woods 35.25 74.6 3900  Nanga Parbat
+woods 36.25 74.8 3700  Hunza
+woods 27.65 88.2 4000  Kanchenjunga
+woods 29.6 94.6 4400  Sergyemla
+woods 31.1 97 4500  Chamdo
+woods 29.6 101.88 4100  Gongga Shan
+woods 27.1 100.2 4100  Yulong Xueshan
+woods 38.45 99.9 3400  Qilian Shan
+woods 33.95 107.77 3400  Taibai Shan
+woods 39.95 115.05 2700  Xiaowutai Shan
+woods 43.8 88.35 2750  Bogda Shan
+woods 42.1 78.2 2950  Terskey Ala-Too
+woods 49.81 86.59 2100  Belukha
+woods 48.5 89 2400  Altai of Mongolia
+woods 51.9 100.6 2050  Eastern Sayan
+woods 54.8 110 1400  Barguzin Range
+woods 56 126 1350  Stanovoy Range
+woods 62.4 140.5 1200  Suntar-Khayata
+woods 66.5 129 600  Verkhoyansk Range
+woods 69 94 450  Putorana
+woods 56.05 160.64 900  Klyuchevskaya
+woods 47 137 1400  Sikhote-Alin
+woods 42 128.06 2000  Changbaishan
+woods 33.36 126.53 1850  Hallasan
+woods 36.4 137.65 2500  Hotaka
+woods 35.36 138.73 2450  Fuji
+woods 40.66 140.88 1400  Hakkoda
+woods 43.66 142.85 1550  Daisetsuzan
+woods 23.47 120.95 3550  Yushan
+woods 6.08 116.55 3750  Kinabalu
+woods 3.75 97.2 3200  Leuser
+woods -1.7 101.26 3200  Kerinci
+woods -8.11 112.92 3100  Semeru
+woods -8.41 116.46 2800  Rinjani
+woods -4.08 137.18 3900  Puncak Jaya
+woods -5.8 145.03 3850  Mount Wilhelm
+woods 7 125.27 2800  Mount Apo
+woods -36.45 148.27 1850  Kosciuszko
+woods -41.75 146 1200  Cradle Mountain
+woods -39.28 175.57 1450  Ruapehu
+woods -39.3 174.06 1200  Taranaki
+woods -42.9 171.57 1330  Arthur's Pass
+woods -43.65 170.2 1280  Aoraki
+woods -44.9 167.7 1020  Fiordland
+woods 19.82 -155.47 2850  Mauna Kea
+woods 19.47 -155.6 2500  Mauna Loa
+woods 20.71 -156.25 2400  Haleakalā
+woods 38.47 -28.4 1500  Pico
+woods 32.76 -16.94 1650  Madeira
+# Volcanoes whose lava and ash leave plants no time, so that trees end some 900 m lower.
+erupts -21.244 55.714  Piton de la Fournaise
+erupts 37.75 15  Etna
+erupts 19.47 -155.6  Mauna Loa
+erupts 19.42 -155.29  Kilauea
+erupts -1.41 29.2  Nyamuragira
+erupts -0.37 -91.55  Fernandina
+erupts -11.75 43.38  Karthala
+erupts 14.95 -24.34  Fogo
+erupts -16.25 168.12  Ambrym
+erupts -8.05 112.93  Semeru
+erupts 14.47 -90.88  Fuego
+erupts -2 -78.34  Sangay
+erupts 56.06 160.64  Klyuchevskaya
+# Dune fields that wind keeps awake under more rain than others.
+awake 32.85 -106.27  White Sands
+awake 37.75 -105.55  Great Sand Dunes
+awake 37.05 -112.72  Coral Pink Sand Dunes
+awake 43.96 -124.12  Oregon Dunes
+awake -2.55 -43  Lençóis Maranhenses
+awake 44.59 -1.21  Dune du Pilat
+awake 54.75 17.45  Łeba
+awake 59.05 -109  Athabasca Sand Dunes
+awake 67.05 -158.9  Kobuk
+awake 35.54 134.23  Tottori
+# Open country that the climate does not tell of: latitude, longitude, km to its borders and what grows there, with `under` where so many metres of
+# rain fall in a year at most, for woods stand under more, and with `on` where such rock lies.
+open -31.5 -56 420 steppe  campos
+open -35.5 -60.5 480 steppe  pampa
+open -51.05 -72.45 48 steppe under 2.3  lee of the Andes, Torres del Paine
+open -45.1 169.6 100 steppe  lee of the Southern Alps, Otago
+open -44.2 170.4 70 steppe  lee of the Southern Alps, Mackenzie Basin
+open -37.95 142.9 130 steppe under 0.72 on basalt  lava plains of Victoria
+open -36.4 149 110 steppe under 0.66  Monaro
+open -42.1 147.4 110 steppe under 0.66  Midlands of Tasmania
+open -31 128.5 380 steppe on limestone  Nullarbor
+open -33.7 19.6 200 maquis  the Cape
+open -0.6 -90.6 200 savanna  Galápagos
+open 36.4 -111.2 380 maquis  pinyon and juniper of the Colorado Plateau
+
+# ----------------------------------------------------------------------------------------------------
+# Rock, for rocks.rs.
+# ----------------------------------------------------------------------------------------------------
+# Rock that the source is too coarse for, or takes for another kind, as limestone that iron has reddened looks like sandstone: a kind, a place, and how many
+# kilometres it reaches from west to east and from south to north.
+rock sandstone 36.7 -111.82 30 24  Marble Canyon
+rock sandstone 37.58 -112.18 20 32  Bryce Canyon
+rock sandstone 50.925 14.17 21 13  Elbe Sandstone
+rock sandstone 42.347 -0.755 9 5  Riglos
+rock sandstone -33.755 150.31 9 9  Three Sisters
+rock sandstone -33.99 150.11 8 8  Kanangra Walls
+rock sandstone -25.32 130.885 52 24  Uluru
+rock sandstone -22.45 118.3 60 36  Karijini
+rock sandstone -31.55 138.58 36 44  Wilpena Pound
+rock sandstone -37.25 142.42 44 70  Grampians
+rock sandstone 48.52 -64.205 6 4  Percé Rock
+rock sandstone 29.1 83.9 44 44  Mustang
+rock sandstone 43.33 79.1 44 36  Charyn Canyon
+rock sandstone 25.03 113.72 18 18  Danxiashan
+rock sandstone 35.67 113.6 40 34  Taihang Mountains
+rock sandstone 38.92 100.1 34 16  Zhangye Danxia
+rock sandstone 30.32 35.44 26 30  Petra
+rock sandstone 26.62 37.95 40 42  Al Ula
+rock sandstone 24.55 9.6 44 40  Tassili N'ajjer
+rock sandstone 24.85 10.5 36 50  Acacus
+rock sandstone 15.22 -1.72 44 24  Hombori
+rock sandstone 14.35 -3.5 50 40  Bandiagara
+rock sandstone 21.9 25 44 40  Jebel Uweinat
+rock sandstone 4.86 -67.45 12 12  Autana
+rock sandstone 5.17 -59.46 22 22  Kaieteur Falls
+rock sandstone -14.1 -47.72 44 36  Chapada dos Veadeiros
+rock sandstone 6.43 -72.3 28 40  El Cocuy
+rock sandstone -29.93 -67.92 50 56  Talampaya
+rock sandstone -25.95 -65.8 44 44  Cafayate
+rock shale 43.8 -102.35 46 28  Badlands
+rock shale 50.13 7.725 10.7 13.3  Loreley
+rock shale 42.205 -1.53 9 9  Bardenas
+rock shale 53 -9.5 22 18  Cliffs of Moher
+rock shale 50.76 -111.5 14 9  Red Deer Badlands
+rock shale 71.133 25.797 21 15  Nordkapp
+rock shale 65.18 146.04 28 28  Buordakh
+rock shale 44.02 79.25 30 20  Aktau
+rock shale 40.46 54.71 24 20  Yangykala Canyon
+rock shale 30.55 58.2 36 50  Lut Desert
+rock limestone 31.9 -104.86 22 28  Guadalupe Mountains
+rock limestone 54.563 13.6585 3.9 6.7  Rügen
+rock limestone 54.972 12.552 3.4 6  Møns Klint
+rock limestone 44.84 5.535 10.5 11  Mont Aiguille
+rock limestone 41.387 9.17 9 5  Bonifacio
+rock limestone 39.95 20.76 22 20  Vikos
+rock limestone -43.231 171.716 2.2 2.2  Castle Hill
+rock limestone 51.38 -116.31 52 40  Lake Louise
+rock limestone 52.17 -117.33 44 48  Columbia Icefield
+rock limestone 61.348 -124.561 49 26.5  Nahanni
+rock limestone 61.605 -125.745 14 10  Virginia Falls
+rock limestone 61.1 127.33 30 12  Lena Pillars
+rock limestone 28.41 100.36 26 24  Yading
+rock limestone 27.2 100.16 32 44  Tiger Leaping Gorge
+rock limestone 39.2 68.32 44 34  Fann Mountains
+rock limestone 43.42 54.1 50 30  Bozzhyra
+rock limestone 29.045 110.48 16 10  Tianmen Mountain
+rock limestone 29.53 103.33 22 18  Emeishan
+rock limestone 33.12 103.88 30 36  Jiuzhaigou
+rock limestone 20.83 107.15 46 28  Ha Long Bay
+rock limestone 20.24 105.88 26 22  Trang An
+rock limestone 23.25 105.42 28 26  Ma Pi Leng
+rock limestone 18.96 102.42 22 24  Vang Vieng
+rock limestone 8.2915 98.55 44 35.25  Phang Nga Bay
+rock limestone 4.08 114.9 36 34  Gunung Mulu
+rock limestone 11.13 119.38 36 40  El Nido
+rock limestone 11.93 120.22 26 22  Coron
+rock limestone 9.82 124.15 26 22  Chocolate Hills
+rock limestone 0.17 130.03 20 14  Wayag
+rock limestone -4.07 137.265 26 26  Puncak Jaya
+rock limestone 22.85 106.72 30 24  Ban Gioc
+rock limestone 16.82 97.62 34 36  Hpa An
+rock limestone 31.47 35.5 48 34  Dead Sea
+rock limestone 37.15 39.1 48 40  Göbekli Tepe
+rock limestone 34.42 47.35 30 20  Bisotun
+rock limestone -18.75 44.75 44 50  Tsingy de Bemaraha
+rock limestone 19.03 -69.6 36 24  Los Haitises
+rock basalt 36.69 -108.84 16 16  Shiprock
+rock basalt -28.369 153.275 20 14  Wollumbin
+rock basalt 33.362 126.53 34 24  Hallasan
+rock basalt -8.63 119.55 32 36  Komodo
+rock basalt 42.7 44.55 30 26  Mount Kazbek
+rock basalt -37.11 -12.29 16 16  Tristan da Cunha
+rock basalt -40.32 -9.93 18 16  Gough Island
+rock basalt -15.96 -5.71 20 16  Saint Helena
+rock basalt -20.51 -29.32 10 8  Trindade
+rock basalt -3.85 -32.42 14 14  Fernando de Noronha
+rock basalt -49.5 69.45 50 44  Kerguelen
+rock basalt -29.18 -50.05 40 44  Aparados da Serra
+rock basalt -46.07 -72.18 30 22  Cerro Castillo
+rock basalt -41.15 -71.7 46 28  Tronador
+rock basalt 5.53 -87.06 12 10  Cocos Island
+rock basalt -27.12 -109.34 26 20  Rapa Nui
+rock basalt -33.64 -78.86 22 12  Robinson Crusoe Island
+rock basalt -21.235 -159.78 13 10  Rarotonga
+rock basalt -16.5 -151.74 12 13  Bora Bora
+rock basalt -17.54 -149.83 19 17  Moorea
+rock basalt -17.62 -149.47 30 28  Tahiti
+rock basalt -9.4 -140.075 15 17  Ua Pou
+rock basalt -8.87 -140.13 30 22  Nuku Hiva
+rock basalt -10.48 -138.65 10 16  Fatu Hiva
+rock tuff 2.62 98.82 50 50  Lake Toba
+rock tuff -32.65 -70.02 36 32  Aconcagua
+rock granite 48.0455 -4.7165 4.7 5.7  Pointe du Raz
+rock granite 56.73 -5.05 22 26  Ben Nevis
+rock granite -71.87 8.015 51 38  Fenriskjeften
+rock granite -86.05 -149.84 23.5 24  Gothic Mountains
+rock granite 50.74 -116.8 22 22  The Bugaboos
+rock granite 60.427 -44.587 31.5 40  Tasermiut
+rock granite 67.407 -154.167 20.5 21  Arrigetch Peaks
+rock granite 29.6 101.88 34 34  Gongga Shan
+rock granite 31.1 102.9 26 24  Mount Siguniang
+rock granite 39.62 70.22 34 26  Karavshin
+rock granite 28.91 118.06 16 14  Sanqingshan
+rock granite 38.12 128.46 24 20  Seoraksan
+rock granite 22.31 103.77 24 26  Fansipan
+rock granite 6.08 116.56 28 24  Mount Kinabalu
+rock granite 28.55 33.95 40 40  Mount Sinai
+rock granite 12.55 54.05 64 30  Socotra
+rock granite 43.06 42.85 60 38  Ushba
+rock granite 36.37 50.96 30 22  Alam Kuh
+rock granite -4.34 55.77 26 16  La Digue
+rock granite -15.93 35.63 34 32  Mulanje
+rock granite -9.02 -77.62 50 70  Cordillera Blanca
+rock granite -15.85 -68.52 30 30  Illampu
+rock granite -16.22 -68.2 34 34  Condoriri
+rock granite -49.28 -73.04 34 34  Fitz Roy
+rock granite -50.97 -73.02 44 36  Torres del Paine
+rock gabbro 44.59 -104.715 12 12  Devils Tower
+rock gabbro 54.624 -2.41 4.5 3.5  High Cup Nick
+rock gabbro -41.68 145.97 24 24  Cradle Mountain
+rock gabbro 48.35 -88.9 9 13  Sleeping Giant
+rock gneiss 38.58 -107.75 16 14  Black Canyon
+rock gneiss 45.977 7.656 5.5 4.5  Matterhorn
+rock gneiss 60.279 -140.867 29 17.5  Mount Saint Elias
+rock gneiss 65.024 59.918 27 25.5  Manaraga
+rock gneiss 35.79 76.38 66 46  K2
+rock gneiss 38.92 72.05 46 44  Ismoil Somoni Peak
+rock gneiss 38.42 75.22 50 56  Muztagh Ata
+# Rock where the source has none: a kind, and the degrees from which to which it reaches, south, north, west and east, a later one before an earlier. All else in
+# Antarctica is an old shield, with folded quartzite in the Ellsworth Mountains.
+rocks sandstone -87 -71 155 180  Transantarctic Mountains
+rocks sandstone -87 -80 -180 -130  Transantarctic Mountains
+rocks granite -75 -63 -76 -55  Antarctic Peninsula, the roots of the Andes
+rocks basalt -78 -73 -140 -98  Marie Byrd Land
+rocks basalt -78.6 -77 164.6 170  Ross Island
+rocks basalt -74.6 -71.4 168.4 171  Victoria Land
+rocks basalt -63.4 -61 -63 -53  South Shetland Islands
+rocks basalt -64.5 -63.6 -58.7 -56.7  James Ross Island
+rocks basalt -68 -66 162 165.5  Balleny Islands
+rocks basalt -69.1 -68.6 -91 -90  Peter I Island
+rocks basalt 3.9 4.1 -81.7 -81.5  Malpelo
+
+# ----------------------------------------------------------------------------------------------------
+# Places, which mod.rs checks after each bake.
+# ----------------------------------------------------------------------------------------------------
+# is PLACE WHAT [LOW HIGH]: what stands at a place that once went wrong or shows that a rule holds, between which metres: a lake, a river, water, the sea, land, no-lake,
+# or raw for land as high as satellites saw it.
+# Lakes that are natural, though people changed them, their ponds surround them, or the radar saw ice, reeds or a dry bed.
+is 31.20 120.15 lake 0 5  Taihu
+is 32.87 119.28 lake 2 8  Gaoyou, among thousands of ponds
+is 32.9203 119.2642 lake 3 5  a dike in Gaoyou
+is 16.681 81.3239 lake 2 3  Kolleru, drained for fish ponds
+is 31.55 117.55 lake 4 12  Chaohu
+is 29.85 113.35 lake 20 27  Honghu, cut up into ponds
+is 34.6101 117.2958 lake 26 36  Weishan, cut up into ponds
+is 29.43 116.02 lake 8 18  a bay of Poyang beside a listed pond
+is 31.30 32.05 lake -2 3  Manzala
+is 29.47 30.60 lake -48 -40  Qarun
+is 12.80 104.10 lake 0 10  Tonle Sap
+is 7.40 100.40 lake -2 4  Songkhla
+is 14.40 121.25 lake -1 5  Laguna de Bay
+is 31.43 120.77 lake -1 5  Yangcheng, among ponds
+is 19.70 85.30 lake -2 3  Chilika
+is 43.53 4.57 lake -2 2  Vaccarès
+is 24.55 93.80 lake 762 772  Loktak, half reeds
+is 46.85 17.75 lake 100 108  Balaton
+is 26.95 -80.80 lake 2 7  Okeechobee
+is 54.85 77.70 lake 102 108  Chany, frozen
+is 45.00 132.40 lake 65 72  Khanka
+is 45.20 59.50 lake 52 54  Aral
+is 40.30 45.35 lake 1915 1917  Sevan
+is 37.60 45.40 lake 1275 1277  Urmia
+is 42.00 13.55 lake 660 662  Fucino, drained
+is 19.47 -98.98 lake 2241 2243  Texcoco, drained
+is 41.00 -112.70 lake 1279 1281  Great Salt Lake
+is 33.07 35.61 lake 64 66  Hula, drained
+is 36.05 -119.80 lake 59 61  Tulare, drained
+is 31.50 35.50 lake -392 -390  Dead Sea
+is 53.00 107.80 lake 454 457  Baikal
+is 30.93 85.60 lake 4600 4625  Zhari Namco
+is 50.40 69.00 lake 300 307  Tengiz
+is 48.95 117.40 lake 538 546  Hulun
+is 29.47 52.81 lake 1460 1463  Maharlu, which the radar saw dry
+is 38.52 31.42 lake 951 954  Akşehir, starved
+is 38.65 31.17 lake 960 975  Eber beside it, half reeds
+is 29.40 53.90 lake 1550 1562  Bakhtegan, starved
+is -35.61 -69.10 lake 1325 1345  Llancanelo, starved
+is 8.96 -74.67 lake 5 25  Mompós, half of the year
+is -19.40 -68.10 lake 3645 3665  Coipasa
+is -15.90 -69.40 lake 3800 3815  Titicaca
+is 51.479 -72.3632 lake 450 466  a frozen lake whose ice is uneven
+is 57.495 -67.836 lake 228 237  a frozen lake in two pools
+is 64.62 -108.92 lake 412 417  a frozen lake beside open water
+is 66.95 -96.1763 lake 8 11  Franklin Lake, its upper pool
+is 66.9364 -95.3698 lake -2 2  Franklin Lake, its lower pool
+is 60.1602 -98.0366 lake 270 278  a frozen lake whose ice the radar saw too high
+is 36.8963 95.2739 lake 2677 2679  Dabuxun, beside works of salt
+is 26.44 67.65 lake 32 35  Manchar, natural but diked
+is 44.42 -76.47 lake 123 124  Loughborough Lake, narrow and long
+is -46.8511 -74.0601 lake 3 6  the lake at the front of the San Quintin glacier
+is -52.983 -73.111 lake 71 74  a deep lake in Patagonia, in whose shade satellites see little
+is 31.287 118.908 lake 3 8  Gucheng, beside fields won from it
+is 29.689 115.869 lake 13 15  a lake by the Yangtze near Jiujiang
+# Reservoirs and other works that are gone.
+is -14.87 -55.78 no-lake  Manso
+is -15.03 -55.73 no-lake  Manso, an arm
+is -8.85 -63.35 no-lake  Samuel
+is 58.6771 99.2624 no-lake  Boguchany, half full when the radar flew
+is 58.6956 99.2368 river 136 146  the Angara that it holds up
+is 34.15 44.98 no-lake  Hamrin
+is 13.42 101.68 no-lake  in Thailand
+is 36.9876 9.0317 no-lake  in Tunisia
+is 36.15 -114.45 no-lake  Mead
+is 58.45 38.50 no-lake  Rybinsk
+is 56.38 -94.85 no-lake 110 130  Stephens Lake
+is 34.97 112.20 no-lake  Xiaolangdi
+is 14.44 79.13 no-lake  Somasila
+is -24.80 -54.40 no-lake  Itaipu
+is 33.3166 119.5944 land -2 4  fish ponds in Jiangsu
+is 33.2948 119.7364 land -2 4  small pools among the fish ponds
+is 30.3069 120.6619 land 0 9  fish ponds at Hangzhou
+is 22.85 113.15 land -3 5  fish ponds in the delta of the Pearl River
+is 22.57 88.73 land -3 5  fish ponds by Kolkata
+is 37.484 93.958 land 2680 2684  works of salt in the Qaidam
+is 52.50 5.50 water -6 1  Flevoland
+is -44.66872 167.92659 sea  near the mouth of the Bowen River
+is -44.68114 167.91083 land 5 18  the island in the Arthur River
+is -44.68293 167.91685 sea  Deepwater Basin, Milford Sound
+is 25.117 55.13 sea  the Palm of Dubai
+is 65.10 172.08 raw  a ridge within the outline of a lake
+is -20.20 -67.60 land 3645 3660  Uyuni, seldom wet
+is 38.80 33.35 land 898 910  Tuz, seldom wet
+is -28.50 137.30 land -18 -5  Eyre, seldom wet
+is 48.48 47.52 land -17 -8  Aralsor, seldom wet
+is -31.78 137.74 land 28 31  Torrens, seldom wet, whose south the mask has as a river
+is 46.76 54.10 land -16 -14  an old shore of the Caspian
+is 51.3302 30.1821 land  the pond that cooled Chernobyl, beside the Pripyat
+# Ground that rules must leave alone.
+is 31.0295 120.2577 raw  a narrow rocky island in Taihu
+is 30.8779 117.0252 raw  the low tip of an island in Caizi
+is -17.2889 14.4855 raw  beside the Kunene above its falls, for which a dam was planned
+is 77.7131 -24.1478 raw  the ice of Greenland, in whose shade satellites see water
+is 58.3330 100.0009 raw  a slope above the Angara, where they do too
+is 58.3400 100.0100 river 140 152  the Angara below it, which the mask lacks
+is 47.4026 84.4663 raw  a gorge between dry lakes of different heights
+is 47.4168 54.7179 raw  a shore beside dry lakes of different heights
+is -53.3133 -72.7807 raw  a slope between lakes in Patagonia
+is -47.4116 -74.1676 raw  a slope between two broad lakes in Patagonia
+is 47.4004 53.4502 raw  an old ridge of sand on the bed that the Caspian left
+is 46.6202 53.7009 raw  another, farther south
+is 28.5023 84.5655 land 7500 8000  Ngadi Chuli, where the shuttle told of pits
+is 59.1579 37.6736 raw  a hilltop on which the book draws a lake
+is 66.7892 -99.1506 raw  the shore of a lake that gets no water
+is 24.0464 69.1489 raw  flats of Kutch that the tide covers
+is -29.8542 -64.7224 raw  a pan of salt in Argentina after rain
+is 27.988 86.925 land 8800 8850  Everest
+is 35.881 76.514 land 8560 8612  K2
+# Rivers, their mouths and their falls.
+is 69.80 83.85 water -1 6  Yenisei, where the mask has a gap
+is 68.04 54.02 water -1 6  Pechora, its mouth
+is 60.40 -144.93 water -1 8  Copper River, its mouth
+is 52.0067 104.6177 river 436 456  Angara, below Baikal
+is 63.495 -139.724 river 334 346  Yukon, which the mask lacks in part
+is 27.8429 103.5062 river 400 480  Jinsha, in a gorge that a dam drowned
+is 30.9511 108.6594 river 80 95  the Pengxi at its mouth into the Yangtze, likewise
+is 43.0740 -79.0700 water 150 172  above Niagara
+is 43.0917 -79.0652 river 90 105  below Niagara
+is 72.9385 123.7884 river -1 3  the Lena's western arm, which the radar saw under ice
+is 72.4154 125.5833 river 0 4  the head of its delta, likewise
+is 69.2450 -135.6025 river -1 3  the Mackenzie's western mouth, likewise
+is 62.6962 -164.5640 river -1 3  an arm of the Yukon, likewise
+is 63.7471 65.5977 river 8 15  the middle arm of the Ob, likewise
+is 62.0438 -150.1210 river 55 70  the Susitna, likewise
+is 61.2600 -150.5340 sea  flats beside its mouth that the tide covers
+is 73.0890 99.6586 lake 109 113  a small lake of Taymyr, likewise
+is 70.0962 -155.7589 lake 33 36  the rim of one in Alaska, likewise
+is 74.1760 99.4570 lake 3 6  Lake Taymyr
+is 65.3670 -50.7960 lake 481 485  a lake of south Greenland, which the mask lacks
+is 65.0480 -50.8340 water 52 56  a long one, likewise
+is 68.2390 -48.0660 raw  what melts on the ice of Greenland
+is 64.6176 -111.6222 lake 391 397  an arm in Canada that stands 20 m over the rest of its lake in the book
+is 52.9705 -89.8922 lake 250 254  a lake in Ontario in whose ice the radar saw a pit
+is 62.6572 -42.9618 water 375 385  high over a fjord of Greenland, which must not draw it down
+is 62.5195 163.2996 river -1 2  a river at its mouth into the Sea of Okhotsk, which the mask lacks
+is 66.9990 -34.0070 sea  a fjord there that was full of floating ice
+is 64.2645 -49.9846 water 595 605  a lake there high over a valley, which looks like a dammed one
+is 65.0586 -50.2107 lake 680 684  one of three pools there that the book has as one lake
+is 65.0611 -94.9964 lake 110 118  one of several in Canada, likewise
+is 65.8967 145.5303 water 452 459  the great icing of the Moma, no lake for it slopes
+is 64.8667 177.3200 river -1 3  the mouth of the Kanchalan, no lake either
+is 61.3842 -148.5531 water 40 58  the lake at the front of the Knik glacier, which was ice when the radar flew
+is 65.7693 -51.8353 water 225 251  a lake of Greenland with rough ice, one of two pools
+is 64.1690 -17.3670 water  Grænalón, dammed by the Skeiðarárjökull
+is 69.4636 -50.2457 water 182 190  a lake there under steep shores
+is 65.5904 -50.2206 water 476 482  a strait there between a lower and an upper pool
+is 63.5920 -104.4570 lake  a narrow lake in Canada, seen as one with a higher one
+is 64.5994 -93.9976 lake 65 78  a small one there, likewise
+is 67.0544 18.4916 water  Tjaktjajaure, whose shores are steep
+is 65.1304 -50.2305 water 640 645  a lake with lower water across a ridge
+is 68.2883 -50.9111 water 182 187  another
+is 73.9443 56.7737 water 177 183  another
+is 65.7340 -108.6810 water  a stream that falls between two lakes, which the book has as one
+is 69.1210 172.7410 water  another
+is 68.7018 -26.9974 sea  a fjord of Greenland at the front of a glacier
+is 66.2100 -50.5852 water 683 692  a lake there beside steep water, which must not lift it
+is 49.6622 83.3472 river 320 335  the Irtysh above Bukhtarma, whose dam must not leave a fall
+is 30.5439 108.2807 river 99 104  the mouth of a stream into the Yangtze, which the reservoir had drowned
+is 58.6659 99.2943 river 141 146  the Angara, whose reservoir was half full when the radar flew
+is 13.9672 105.8930 river 74 78  the brink of Khone, a true fall
+is 64.5740 -18.1530 raw  Hágöngulón, which people dammed in 1998 and no book knows
+is 32.1196 118.7366 river 0 9  Yangtze at Nanjing
+is 30.5501 114.2808 river 10 22  Yangtze at Wuhan
+is 30.9499 117.7326 river 5 8  Yangtze at Tongling
+is 30.4263 116.9001 river 5 8  Yangtze at Anqing
+is 24.2345 89.7323 river 3 6  the Jamuna, which has eaten its bank since the radar flew

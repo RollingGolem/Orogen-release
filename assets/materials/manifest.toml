@@ -1,0 +1,44 @@
+source = "https://ambientcg.com/a/{id}"
+license = "CC0-1.0"
+license_url = "https://docs.ambientcg.com/license/"
+
+# Layer order. Scan, ID, width (m), SHA-256 of the five PNGs in pack.py order.
+# Leaf atlases add [tip row, base row, evenly spaced midrib columns] per consecutive layer.
+# LeafSet016 and Bark012 have nominal widths. LeafSet024 comes from a 40 cm atlas.
+# After the scans, pack.py adds one generated layer of four conifer sprigs.
+layers = [
+    ["Fractured grey rock", "Rock043L",   1.80, "92050341b3fae002f86ef9ece21dde2e5fb815b0654a362ff757d163261b08b9"],
+    ["Snow",                "Snow006",    2.50, "8d28be9763cd5ffc2ac1def100a7ff931ffba1c94b90e0e3d2907e23001a8a8d"],
+    ["Forest floor",        "Ground071",  1.75, "9b4a5753be9110f6609bd29bb2f1ef375f5cd3c6f3e3d9d4e9bf8d481b9c2749"],
+    ["Meadow turf",         "Ground037",  2.10, "2cb6bf1909942ae6f44d49c7053c8250ac4104e43d7d7231b34f84d43cca1934"],
+    ["River gravel",        "Gravel035",  1.90, "5517bad3003b53f0edc670078996fe4e830bb647ad666ae1e282c81be62ddbfa"],
+    ["Fir bark",            "Bark014",    1.20, "5bbd0d7766054670dd6fc85c388b2565d5d2e45993f000eebb4c65ab4b2e6059"],
+    ["Rippled sand",        "Ground055S", 1.50, "88af1fc72ede653ab231b307e125bc306fe23661a985365cee9191c36d648f64"],
+    ["Spring oak leaf",     "LeafSet016", 0.07, "2bd79f63b7cc83db87616e555743369566963ca335214933adc9d7b16dac6090",
+        [141, 1856, [646, 626, 627, 630, 630, 629, 630, 632, 631, 634, 637, 637, 642, 652, 664, 676, 688, 699, 705, 709, 711, 712, 714]],
+        [243, 1738, [3249, 3237, 3246, 3234, 3228, 3234, 3216, 3209, 3213, 3222, 3234, 3245, 3255, 3265, 3272, 3271, 3269, 3266, 3266, 3248, 3235, 3226, 3219, 3208, 3208]]],
+    ["Green broadleaf",     "LeafSet024", 0.09, "18fcfd20af8749e7fdf15772c3add49ac727b23bb0bb1c8ddce4e26da2890bac",
+        [1410, 2668, [720, 710, 710, 708, 708, 711, 711, 706, 700, 701, 703, 706, 710, 708, 703, 702, 705, 708, 711, 710, 705, 705, 707, 708, 709, 705, 701, 700, 699, 698, 696, 693, 691, 689, 687, 686, 681, 679, 676, 676, 672, 667, 662]],
+        [2774, 4048, [3383, 3380, 3390, 3390, 3390, 3392, 3394, 3396, 3396, 3398, 3401, 3403, 3403, 3404, 3406, 3408, 3409, 3408, 3407, 3407, 3406, 3405, 3403, 3404, 3403, 3402, 3398, 3394, 3390, 3388, 3381, 3373]]],
+    ["Oak bark",            "Bark012",    1.80, "9f70c10c9eeed49b709ab54407e0be2b357b18c0410ca835026499520710e703"],
+    ["Moss",                "Moss001",    0.45, "9e9d880f5e1f1830d01eb0c17005d23bcfa95a7bb5d0707a1f3ca47f1f1143c1"],
+]
+
+[wide]
+# Faces of rock, then fields, seen from 20 m and more, then floors that the first files have no room for. The same columns.
+source = "https://polyhaven.com/a/{id}"
+license = "CC0-1.0"
+license_url = "https://polyhaven.com/license"
+faces = [
+    ["Quiet slab",          "marble_cliff_05",   20.00, "4b527a10df708c70e438c0a9870708cb41e10e0587ae639358f5c42b51302e0e"],
+    ["Jointed blocks",      "marble_cliff_06",    8.10, "3cf632949cd44a043413baa1a3f80e8d141d3839a71035b5eee4e73d9b4f16ea"],
+    ["Upright beds",        "marble_cliff_04",   12.70, "3248dc30eb3ac259a336e37a2137cfef9a76c7152d2ae193e926ffc87aeecec4"],
+]
+layers = [
+    ["Pasture",             "rocky_terrain_02",  90.00, "dd61cdc568d67f571139b19dbf8bedc3d6e570bb350829baad2bf06e1c5d8e88"],
+    ["Rocky turf",          "aerial_rocks_04",   80.00, "3f3161a255826d5c47adc32cabe04fbe29297c418b8249db683e21bab83e5329"],
+    ["Thin turf",           "aerial_grass_rock", 15.00, "15c08bd6129277c52245a3f817f9b634425e38fe58c6413f6958bf9820248dbf"],
+    ["Wind-worked snow",    "snow_field_aerial", 80.00, "5a9456cf4562657a409e37539ac34912e1dacf12bae3327a71e58145d1007b40"],
+    ["Close turf",          "Grass004",          1.40, "c5a77a37508fc28b52f15dfabcff4ee35468d7119bd6efa48a4ae6c38fa92f87"],  # From ambientCG, as the first files.
+    ["Needles and twigs",   "forest_leaves_04",  1.50, "ffbb1fa56eb929b800d22b886e16b6193b3751b1b7c0220439b5c6be4379864e"],
+]

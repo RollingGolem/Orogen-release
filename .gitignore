@@ -1,0 +1,19 @@
+# The Earth and the packed textures, which share.py brings; see ARCHITECTURE.md
+/source/
+/assets/**/*.bc
+# Pictures and films of others, for reference
+/docs/regions/
+/references/*
+!/references/photos/
+/references/photos/*
+!/references/photos/compare.py
+!/references/photos/poses.json
+!/references/photos/SOURCES.md
+/target/
+# Reports filed in the game with F2
+/feedback/
+# Local Vulkan SDK (slangc, validation layers); see README
+/tools/
+/.claude/*
+!/.claude/skills/
+__pycache__/
