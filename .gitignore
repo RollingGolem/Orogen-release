@@ -13,7 +13,7 @@
 # Reports filed in the game with F2
 /feedback/
 # Local Vulkan SDK (slangc, validation layers); see README
-/tools/
+/tools
 /.claude/*
 !/.claude/skills/
 __pycache__/
