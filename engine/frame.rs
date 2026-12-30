@@ -231,6 +231,10 @@ impl App<'_> {
         self.streamer.update(&eye, sun, wind);
         self.weather.update(self.map, self.ground, &self.streamer, &eye, self.hours * 3600.0, dt, frozen || filmed);
         self.weather.blow(&eye, wind);
+        if let Some(sound) = &mut self.sound {
+            let heard = self.awake && !eye.chart && self.controls.screen != Screen::Feedback;
+            sound.listen(&self.streamer, &self.weather, &eye, if heard { self.settings.volume as f32 } else { 0.0 }, dt.max(interval.min(MAX_STEP)));
+        }
 
         // A capture waits for streaming and a scripted walk, restarting the film until both finish.
         let restart = frozen && (self.streamer.backlog() > 0 || filmed || self.camera.stroll > 0.0 && self.camera.on_foot || resizing);

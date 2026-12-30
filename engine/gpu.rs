@@ -21,6 +21,10 @@ pub mod window {
         fn poll = window_poll(events mut [Event], wait: u32) -> usize;
         /// The compositor may refuse, here as in `open`.
         fn resize = window_resize(width: u32, height: u32);
+        /// The size of the screen, and whether the window's own is the compositor's to choose, as in fullscreen.
+        fn screen = window_screen(size: &mut [u32; 2]) -> bool;
+        /// Draws so many rows of pixels, which the compositor enlarges where the window has more. A free window takes that size. 0 is as many as the window has.
+        fn resolve = window_resolve(rows: u32);
         /// A captured mouse turns and does not point. It is let go in the middle of the window.
         fn capture = window_capture(on: bool);
         fn fullscreen = window_fullscreen(on: bool);

@@ -11,6 +11,9 @@ const MUTED: u32 = 0xa9a596;
 const GOLD: u32 = 0xc8aa6e;
 const MARKER: u32 = 0xffcf33;
 
+/// Rows of pixels to choose from under those of the screen.
+const ROWS: [u32; 5] = [1800, 1440, 1080, 900, 720];
+
 const HELP: [[&str; 2]; 8] = [
     ["W A S D", "Fly level"], ["Space / Shift", "Up / down"], ["Ctrl", "Sprint, eight times faster"], ["Scroll", "Change speed"],
     ["M", "World map"], ["G", "Walk or fly"], ["F", "Change the weather"], ["[  ]", "Turn back or advance time"],
@@ -89,6 +92,11 @@ impl Rows<'_> {
         held.then(|| range[0] + wide * share)
     }
 
+    fn heading(&mut self, text: &str) {
+        self.canvas.text(MARGIN, self.y + 14.0, Small, Left, rgba(MUTED, 1.0), text);
+        self.y += 30.0;
+    }
+
     fn rule(&mut self) {
         self.canvas.fill([MARGIN, self.y + 9.0, WIDTH, 1.0], 0.0, rgba(GOLD, 0.35));
         self.y += 19.0;
@@ -148,7 +156,7 @@ impl App<'_> {
         if screen == Screen::Map { self.marks(&mut c) }
         if !bare && !self.notice.is_empty() { faded(&mut c, 76.0, Body, fade(self.since(self.noticed), NOTICE_SECONDS), &self.notice) }
         let mut quads = c.quads;
-        if screen == Screen::Menu { self.menu(&mut quads) } else if screen == Screen::Feedback { self.comment(&mut quads) }
+        if screen == Screen::Menu { self.menu(&mut quads) } else if screen == Screen::Settings { self.setup(&mut quads) } else if screen == Screen::Feedback { self.comment(&mut quads) }
         self.controls.settle();
         quads
     }
@@ -165,23 +173,27 @@ impl App<'_> {
         faded(c, 40.0, Small, fade(self.since(self.opened), HINT_SECONDS), HINT);
     }
 
-    fn menu(&mut self, quads: &mut Vec<Quad>) {
+    /// The panel at the left, with room for its rows.
+    fn panel(&self) -> Rows<'_> {
         let mut c = canvas::new(&self.font, self.extent);
         let height = c.size[1];
         c.fill([0.0, 0.0, MENU_WIDTH, height], 0.0, rgba(INK, 0.86));
         c.fill([MENU_WIDTH, 0.0, 1.5, height], 0.0, rgba(GOLD, 0.6));
         c.spaced(MARGIN, 96.0, Title, Left, 0.08, rgba(PARCHMENT, 1.0), "Orogen");
         c.text(MARGIN + 3.0, 148.0, Small, Left, rgba(MUTED, 1.0), "The Earth, to scale");
-        for (k, [keys, does]) in HELP.iter().enumerate() {
-            let y = height - 38.0 - 26.0 * (HELP.len() - k) as f32;
-            c.text(MARGIN, y, Small, Left, rgba(GOLD, 0.9), keys);
-            c.text(MARGIN + 150.0, y, Small, Left, rgba(MUTED, 1.0), does);
-        }
+        Rows { canvas: c, pointer: self.pointer(), pressed: self.controls.pressed, slider: self.controls.slider, y: 190.0, count: 0 }
+    }
 
-        let on = |yes: bool| if yes { "On" } else { "Off" };
-        let mut r = Rows { canvas: c, pointer: self.pointer(), pressed: self.controls.pressed, slider: self.controls.slider, y: 190.0, count: 0 };
+    fn menu(&mut self, quads: &mut Vec<Quad>) {
+        let mut r = self.panel();
+        for (k, [keys, does]) in HELP.iter().enumerate() {
+            let y = r.canvas.size[1] - 38.0 - 26.0 * (HELP.len() - k) as f32;
+            r.canvas.text(MARGIN, y, Small, Left, rgba(GOLD, 0.9), keys);
+            r.canvas.text(MARGIN + 150.0, y, Small, Left, rgba(MUTED, 1.0), does);
+        }
         let resume = r.button("Resume", "Esc");
         let map = r.button("World map", "M");
+        let settings = r.button("Settings", "F10");
         let report = r.button("Report a problem", "F2");
         r.rule();
         let hours = self.local_hours();
@@ -189,12 +201,6 @@ impl App<'_> {
         let weather = r.button("Weather", match self.weather.mode { Mode::Fronts => "Passing fronts", Mode::Storm => "Storm", Mode::Overcast => "Overcast", Mode::Off => "Clear" });
         let travel = r.button("Travel", if self.camera.on_foot { "On foot" } else { "Flying" });
         let rate = r.slide("Flight speed", &format!("×{}", fixed(self.camera.rate, 2)), [MIN_RATE, MAX_RATE].map(m64::log10), m64::log10(self.camera.rate));
-        r.rule();
-        let degrees = self.camera.fov * 180.0 / PI;
-        let fov = r.slide("Field of view", &(fixed(degrees, 0) + "°"), FOV, degrees);
-        let mouse = r.slide("Mouse speed", &format!("×{}", fixed(self.settings.sensitivity, 2)), SENSITIVITY, self.settings.sensitivity);
-        let hud = r.button("Readout", on(self.settings.hud));
-        let fullscreen = r.button("Fullscreen", on(self.settings.fullscreen));
         r.rule();
         let quit = r.button("Quit", "");
         let slider = r.slider;
@@ -205,17 +211,53 @@ impl App<'_> {
         if weather { self.weather.cycle() }
         self.camera.on_foot ^= travel;
         if let Some(power) = rate { self.camera.rate = m64::pow(10.0, power) }
+        self.quit |= quit;
+        if resume { self.show(Screen::World) }
+        if map { self.show(Screen::Map) }
+        if settings { self.show(Screen::Settings) }
+        if report { self.ask() }
+    }
+
+    fn setup(&mut self, quads: &mut Vec<Quad>) {
+        let mut r = self.panel();
+        let on = |yes: bool| if yes { "On" } else { "Off" };
+        let back = r.button("Back", "Esc");
+        r.rule();
+        r.heading("Resolution");
+        // A window that the compositor sizes can have all rows of the screen, and a free one those that leave room for its frame.
+        let mut screen = [0; 2];
+        let filling = gpu::window::screen(&mut screen);
+        let (shown, mut chosen) = (self.extent[1], None);
+        for rows in filling.then_some(0).into_iter().chain(ROWS.into_iter().filter(|&rows| rows < screen[1])) {
+            let tall = if rows == 0 { screen[1] } else { rows };
+            let label = format!("{} × {tall}", (screen[0] * tall / screen[1].max(1) + 1) & !1);
+            let value = if if rows == 0 { self.settings.rows == 0 || self.settings.rows >= tall } else { shown == rows } { "in use" } else if rows == 0 { "all of the screen" } else { "" };
+            if r.button(&label, value) { chosen = Some(rows) }
+        }
+        let fullscreen = r.button("Fullscreen", on(self.settings.fullscreen));
+        r.rule();
+        let volume = r.slide("Sound", &(fixed(self.settings.volume * 100.0, 0) + "%"), [0.0, 1.0], self.settings.volume);
+        let degrees = self.camera.fov * 180.0 / PI;
+        let fov = r.slide("Field of view", &(fixed(degrees, 0) + "°"), FOV, degrees);
+        let mouse = r.slide("Mouse speed", &format!("×{}", fixed(self.settings.sensitivity, 2)), SENSITIVITY, self.settings.sensitivity);
+        let hud = r.button("Readout", on(self.settings.hud));
+        let slider = r.slider;
+        quads.append(&mut r.canvas.quads);
+
+        self.controls.slider = slider;
+        if let Some(rows) = chosen {
+            self.settings.rows = rows;
+            gpu::window::resolve(rows);
+        }
+        if let Some(volume) = volume { self.settings.volume = volume }
         if let Some(degrees) = fov {
             self.settings.fov = degrees * PI / 180.0;
             self.camera.fov = self.settings.fov;
         }
         if let Some(speed) = mouse { self.settings.sensitivity = speed }
         self.settings.hud ^= hud;
-        self.quit |= quit;
-        if resume { self.show(Screen::World) }
-        if map { self.show(Screen::Map) }
-        if report { self.ask() }
         if fullscreen { self.toggle_fullscreen() }
+        if back { self.show(Screen::Menu) }
     }
 
     /// The box a report's comment is written in, and the mark on the frame it is about.

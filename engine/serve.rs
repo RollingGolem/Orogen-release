@@ -97,8 +97,8 @@ fn reach(path: &str) -> Result<UnixStream> {
 }
 
 /// The keys that a client can name.
-const KEYS: [(&str, u32); 22] = [
-    ("w", W), ("a", A), ("s", S), ("d", D), ("f", F), ("g", G), ("l", L), ("m", M), ("v", V), ("f1", F1), ("f2", F2), ("f3", F3), ("f5", F5), ("f11", F11), ("enter", ENTER),
+const KEYS: [(&str, u32); 23] = [
+    ("w", W), ("a", A), ("s", S), ("d", D), ("f", F), ("g", G), ("l", L), ("m", M), ("v", V), ("f1", F1), ("f2", F2), ("f3", F3), ("f5", F5), ("f10", F10), ("f11", F11), ("enter", ENTER),
     ("backspace", BACKSPACE), ("left", LEFT), ("right", RIGHT), ("space", SPACE), ("shift", SHIFT), ("ctrl", CTRL), ("escape", ESCAPE),
 ];
 

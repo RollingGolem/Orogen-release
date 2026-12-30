@@ -10,12 +10,12 @@ It is a tech demo with an engine of its own, made for one machine, at native 4K 
 
     ./play.sh
 
-It builds what changed and opens the world, in about a second. Arguments go to `target/orogen`, which it builds. The first time it also fetches the baked Earth and the textures, 9.2 GB; when that breaks off, run it again and it goes on.
+It builds what changed and opens the world, in about a second. Arguments go to `target/orogen`, which it builds. The first time it also fetches the baked Earth, the textures and the sounds, 9.3 GB; when that breaks off, run it again and it goes on.
 
 It needs:
 
 - Linux with Wayland, and an RTX 5080.
-- Rust 1.100 or later, Clang, and the development files of Vulkan, Wayland, its protocols and xkbcommon. On Fedora: `vulkan-loader-devel`, `wayland-devel`, `wayland-protocols-devel` and `libxkbcommon-devel`.
+- Rust 1.100 or later, Clang, and the development files of Vulkan, Wayland, its protocols, xkbcommon and PulseAudio, through which PipeWire plays too. On Fedora: `vulkan-loader-devel`, `wayland-devel`, `wayland-protocols-devel`, `libxkbcommon-devel` and `pulseaudio-libs-devel`.
 - `slangc` from the [Vulkan SDK](https://vulkan.lunarg.com/sdk/home), installed or copied to `tools/vulkan-sdk`.
 - Python 3, and 20 GB of room.
 
@@ -24,7 +24,8 @@ It needs:
 | W A S D, mouse | Fly level, whichever way you look, as a Minecraft spectator does. Speed scales with height above ground. |
 | Space, Shift | Up and down, as far as 20,000 km. |
 | Ctrl, scroll | Sprint, eight times faster; change speed. |
-| Esc | The menu: time of day, weather, speed, field of view, mouse speed, readout, fullscreen, quit. It also opens when the window loses focus. |
+| Esc | The menu: time of day, weather, speed, settings, quit. It also opens when the window loses focus. |
+| F10 | The settings, also in the menu: resolution, fullscreen, sound, field of view, mouse speed, readout. In fullscreen a lower resolution is enlarged to the screen, which spares a slower card. |
 | M | The map: the globe, the camera, and by name the places whose ground is known down to 30 m or finer. Click any point or name to travel there; drag to turn the globe, scroll to zoom, V for the weather (cloud grey, rain blue, snow pale, dust brown). |
 | G | Walk or fly. On foot W A S D walk, Ctrl runs and Space jumps. Tree trunks and slopes steeper than 45° stop you. Deep water floats you, and thick ice bears you. |
 | F | Weather: as the fronts bring it; a front everywhere, which is a thunderstorm, a blizzard or a dust storm as the climate has it; a closed low sheet everywhere; no fronts anywhere. |
@@ -154,6 +155,7 @@ All of it was moved to our lattice, mended where surveys left holes or works of 
 **Surfaces, stars and techniques**
 
 - Surface scans: ambientCG and Poly Haven, CC0, [listed here](assets/materials/manifest.toml). Rocks: Poly Haven, CC0, and NASA, [listed here](assets/scans/manifest.toml).
+- Sounds: rendered with [earshot](https://github.com/Leonxlnx/earshot) from what it learned of recordings in the public domain, free for any use, listed [here](assets/sound/sounds.json) and [here](assets/sound/fall.json).
 - Stars: Hoffleit, D. and Warren, W. H. 1991, [Bright Star Catalogue](http://tdc-www.harvard.edu/catalogs/bsc5.html), 5th revised edition, public domain.
 - Techniques for the streaming world and the Vulkan renderer: the [Blueprint Bin guides](https://github.com/portons/blueprintbin/tree/b6856bf4a372957497c98d0f58295ac384d21090/content/techniques), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), adapted.
 - Mesh simplification after [meshoptimizer](https://github.com/zeux/meshoptimizer) ([licence](assets/clod/LICENSE)). Lettering: Marcellus ([licence](engine/fonts/OFL.txt)).

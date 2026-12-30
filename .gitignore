@@ -1,6 +1,7 @@
-# The Earth and the packed textures, which share.py brings; see ARCHITECTURE.md
+# The Earth, the packed textures and the sounds, which share.py brings; see ARCHITECTURE.md
 /source/
 /assets/**/*.bc
+/assets/sound/*.pcm
 # Pictures and films of others, for reference
 /docs/regions/
 /references/*

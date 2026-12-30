@@ -2,7 +2,7 @@
 
 Orogen shows the Earth of today at 1:1 scale without any trace of people: a planet that most would recognise. What has been measured lies in files, all finer detail is computed when it is needed, and the engine does nothing but draw that one world.
 
-- **In scope:** a globe of terrain, water, dense vegetation, sky and weather; streaming; a camera that walks and flies, with collision; ground that people shape while the engine runs.
+- **In scope:** a globe of terrain, water, dense vegetation, sky and weather, and how they sound; streaming; a camera that walks and flies, with collision; ground that people shape while the engine runs.
 - **Out of scope:** buildings, characters, multiplayer, destruction, scripting.
 - **Performance:** a solid 60 fps at native 4K on an RTX 5080. No frame over 16.6 ms, no upscaling.
 
@@ -12,13 +12,13 @@ Orogen shows the Earth of today at 1:1 scale without any trace of people: a plan
 |---|---|
 | `earth/` | The bake: finds waters, streams and climate from what is measured. |
 | `worldgen/` | Reads the baked Earth and grows terrain tiles and plant placements from it. |
-| `assets/` | Procedural plants and rocks, their clusters, and packed CC0 scans. |
+| `assets/` | Procedural plants and rocks, their clusters, packed CC0 scans, and sounds. |
 | `catalog/` | What all share: biomes, species, GPU records and layouts, vector math, packing. |
 | `engine/` | Streaming, weather, screens and the program in Rust; `shaders/` in Slang; `native/` for Vulkan and the window in C. |
 | `source/earth/`, `tools/` | The baked Earth and the Vulkan SDK. Git ignores both. |
 | `share.py`, `data.txt` | [Bring](#sharing) what is too big for git. |
 
-One Rust crate without dependencies, and C where it meets Vulkan 1.4 and Wayland. `engine/main.rs` is the root, and `engine/build.rs` compiles the C.
+One Rust crate without dependencies, and C where it meets Vulkan 1.4 and Wayland. Sound goes to the server through `libpulse-simple`. `engine/main.rs` is the root, and `engine/build.rs` compiles the C.
 
 ## The world
 
@@ -112,7 +112,7 @@ To add a sight, list it in [`earth/sights.txt`](earth/sights.txt), run `bake sig
 
 ### Sharing
 
-The Earth and the packed textures (`assets/**/*.bc`) are too big for git. [`data.txt`](data.txt) lists them in parts of 128 MB by their hashes, and a release on GitHub holds the parts under these names. So every commit names the Earth that it was made with, and a new bake uploads only the parts that it changed.
+The Earth, the packed textures (`assets/**/*.bc`) and the sounds (`assets/sound/*.pcm`) are too big for git. [`data.txt`](data.txt) lists them in parts of 128 MB by their hashes, and a release on GitHub holds the parts under these names. So every commit names the Earth that it was made with, and a new bake uploads only the parts that it changed.
 
 - `./share.py get`, which `play.sh` runs, fetches what is missing or newer. A file that was changed here, by a bake or a new sight, stays as it is.
 - After a bake, a new sight or a new texture: `./share.py put`, and commit `data.txt`.
@@ -169,6 +169,18 @@ The mesh is the pyramid itself, morphed between levels. Each pixel blends the tw
 - **Sea:** five bands of waves by Fourier transform ([`ocean.slang`](engine/shaders/ocean.slang)). Maps of the coast tell how swell bends, breaks and foams ([`coast.slang`](engine/shaders/coast.slang)). Lakes, rivers and falls take their level and flow from the streams.
 - **Colour of water** comes from the map of what it carries (`carriedAt` in [`water.slang`](engine/shaders/water.slang)), ice from the frost of the year so far ([`floes.slang`](engine/shaders/floes.slang)).
 
+### Sound
+
+[`sound.rs`](engine/sound.rs) tells each frame what the ear gets of the world as it is drawn, in some 20 µs, and a thread of its own mixes eleven loops to that.
+
+- **Running water** is as loud as the work it does: how much flows, times how far it falls. Every stretch of a stream within 4 km counts, as a line that sounds. The lips of wide falls count apart.
+- **Surf** comes from the coast found along 32 bearings, louder the wider the sea before it.
+- **Wind** grows with its speed, in leaves where trees stand. **Rain** sounds by what it lands on, and snow does not.
+- **Thunder** follows its flash by three seconds for each kilometre.
+- What is far sounds duller, what lies to one side is louder in that ear, and thin air falls silent.
+
+Pictures, benchmarks and servers are silent. Nor is anything heard over the map or while the window lacks the focus.
+
 ### Streaming and precision
 
 - World positions are f64 on the CPU. The GPU sees camera-relative f32.
@@ -214,6 +226,7 @@ Fast flight low over dense forest misses 60 fps, for leaves that were not seen b
 | Sky, clouds, mist, night | `atmosphere.slang`, `sky.slang`, `clouds.slang`, `fog.slang`, `night.slang`. |
 | Weather, wind, lightning | `engine/synoptic.rs` decides, `engine/weather.rs` maps; `weather.slang`, `wind.slang`. |
 | The film | `temporal.slang` and `post.slang`; `engine/native/film.c`. |
+| What is heard | `engine/sound.rs`; a sound itself in `assets/sound/sounds.json`, then `assets/sound/pack.sh`. |
 | Menu, map, readout | `engine/screens.rs`, drawn through `canvas.rs`; input in `engine/native/window.c`. |
 | Flight and walking | `Camera::step` in `engine/camera.rs`, `engine/walk.rs`. |
 | A surface or rock scan | `assets/materials/manifest.toml` with `uv run assets/materials/pack.py`; `assets/scans/manifest.toml` with `uv run assets/scans/pack.py`, in the order of `SCANS` in `assets/rocks/cliffs.rs`. |

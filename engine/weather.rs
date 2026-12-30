@@ -319,6 +319,14 @@ impl Weather<'_> {
     /// The middle of the weather map on the eye's.
     pub fn centre(&self, eye: &Eye) -> [f32; 2] { self.shown.and_then(|s| s.middle).map_or([0.0; 2], |p| camera::onto(&eye.place, p.up).map(|v| v as f32)) }
 
+    pub fn state(&self) -> &State { &self.state }
+
+    /// Metres a second of the wind at the camera.
+    pub fn speed(&self) -> f32 { m32::hypot(self.wind[0], self.wind[1]) }
+
+    /// When lightning last struck, by a clock of its own, where on the sheet, and whether it came down.
+    pub fn stroke(&self) -> (f64, [f64; 2], bool) { (self.striking, self.struck, self.path > 0.0) }
+
     /// The width in metres of the weather map.
     pub fn side(&self) -> f64 { self.shown.map_or(1.0, |s| s.side) }
 

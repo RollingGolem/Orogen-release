@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Shares what is too big for git: the baked Earth and the packed textures. `data.txt` lists them in parts, each by its hash, which is also its name in the release `data`.
+"""Shares what is too big for git: the baked Earth, the packed textures and the sounds. `data.txt` lists them in parts, each by its hash, which is also its name in the release `data`.
 
 share.py get              Fetches what is missing, and what is newer there. What was changed here stays as it is. `play.sh` runs this.
 share.py put              Uploads the parts that the release lacks, and writes data.txt.
@@ -9,7 +9,7 @@ import glob, hashlib, json, os, shutil, subprocess as sp, sys, threading, time, 
 from concurrent.futures import ThreadPoolExecutor
 
 REPO, TAG, PART = "RollingGolem/Orogen-release", "data", 128 << 20
-FILES = ["source/earth/" + n for n in ("books", "fine", "maps", "measured", "sheet", "sums", "tree")] + ["assets/**/*.bc"]
+FILES = ["source/earth/" + n for n in ("books", "fine", "maps", "measured", "sheet", "sums", "tree")] + ["assets/**/*.bc", "assets/sound/*.pcm"]
 LIST, NOTES = "data.txt", "source/shared.json"
 os.chdir(os.path.dirname(os.path.realpath(__file__)))
 

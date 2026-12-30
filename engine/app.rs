@@ -1,5 +1,5 @@
 //! The game's state, and what keys, the pointer and the menus do to it.
-use crate::{camera, catalog::{layout::PLANET, math::m64, passes::*, simd}, controls::{Screen::{Menu, World}, *}, feedback::Feedback, font::Font, frame::Benchmark, gpu, options, serve, shaders};
+use crate::{camera, catalog::{layout::PLANET, math::m64, passes::*, simd}, controls::{Screen::{Menu, Settings as Setup, World}, *}, feedback::Feedback, font::Font, sound::Sound, frame::Benchmark, gpu, options, serve, shaders};
 use crate::{settings::Settings, stream::Streamer, weather::Weather, worldgen::{earth::sheet::angles, map::Map, shapes}};
 use std::{os::{fd::OwnedFd, unix::{net::{UnixListener, UnixStream}, process::CommandExt}}, io::Result, process::Command, sync::LazyLock, time::Instant};
 
@@ -30,6 +30,10 @@ pub struct App<'a> {
     pub camera: camera::Camera<'a>,
     pub controls: Controls,
     pub settings: Settings,
+    /// None where nobody plays, or without its files.
+    pub sound: Option<Sound>,
+    /// The window has the focus.
+    pub awake: bool,
     pub weather: Weather<'a>,
     /// The glyphs of the interface at the scale of the last frame.
     pub font: Font,
@@ -142,7 +146,7 @@ impl App<'_> {
 
     /// Reports the next frame, of the world if the menu covers it.
     pub fn ask(&mut self) {
-        if self.controls.screen == Menu { self.show(World) }
+        if matches!(self.controls.screen, Menu | Setup) { self.show(World) }
         self.controls.reporting = true;
     }
 
@@ -155,7 +159,8 @@ impl App<'_> {
         if state == 0 { return }
         if screen == Screen::Feedback { return self.write(key, text) }
         match key {
-            ESCAPE => self.show(if screen == World { Menu } else { World }),
+            ESCAPE => self.show(if matches!(screen, World | Setup) { Menu } else { World }),
+            F10 => self.show(if screen == Setup { World } else { Setup }),
             M => self.show(if screen == Screen::Map { World } else { Screen::Map }),
             V => self.controls.chart_weather ^= true,
             F => self.weather.cycle(),
@@ -200,7 +205,7 @@ impl App<'_> {
         self.controls.down = down;
         match self.controls.screen {
             World => if down { self.grab(true) },
-            Menu | Screen::Feedback => self.controls.pressed |= down,
+            Menu | Setup | Screen::Feedback => self.controls.pressed |= down,
             Screen::Map => {
                 let clicked = !down && self.controls.drag.is_some_and(|far| far < DRAG);
                 self.controls.drag = down.then_some(0.0);
@@ -251,6 +256,7 @@ impl App<'_> {
 
     /// The window has lost the focus. That opens the menu, unless a tool drives the camera.
     pub fn leave(&mut self) {
+        self.awake = false;
         let c = &mut self.controls;
         c.release();
         (c.down, c.drag) = (false, None);
@@ -271,7 +277,7 @@ impl App<'_> {
                 EVENT_POINT => self.point([x, y]),
                 EVENT_TURN => if self.controls.grabbed { self.turn(x, y) },
                 EVENT_SCROLL => self.scroll(y),
-                EVENT_FOCUS if on => if self.controls.screen == World { self.grab(true) },
+                EVENT_FOCUS if on => { self.awake = true; if self.controls.screen == World { self.grab(true) } }
                 EVENT_FOCUS => self.leave(),
                 _ => {}
             }

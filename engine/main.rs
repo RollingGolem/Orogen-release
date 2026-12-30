@@ -25,6 +25,7 @@ mod serve;
 mod settings;
 mod shaders;
 mod sheet;
+mod sound;
 mod stream;
 mod synoptic;
 mod walk;
@@ -97,6 +98,7 @@ fn play(root: &str, o: Options) -> Result<bool> {
         let growing = s.spawn(|| grown(root));
         let reading = s.spawn(|| map::open(root).map(|m| (atlas::draw(&m), [m.climate.air(), m.climate.snows(), m.climate.colours(), m.seasons()], m)));
         gpu::window::open(size[0], size[1], o.interactive(), settings.fullscreen);
+        if o.interactive() && !o.asked.iter().any(|word| word == "--size") { gpu::window::resolve(settings.rows) }
         let pack = compiling.join().unwrap()?;
         pipelines(root, pack.hash, |cache| gpu::open(root.as_bytes(), !o.uncapped && o.serve.is_empty(), &pack.bytes, cache, if headless { room(size) } else { 0 }));
         // Video memory holds what is drawn, so the maps' pictures need not stay, or be there along with the models.
@@ -148,7 +150,7 @@ fn fly(root: &str, options: Options, map: &map::Map, ground: &[i16], past: &syno
     let at = map.sheet.place(start.latitude, start.longitude);
     let streamer = stream::new(queue, map, extents, variants, at[0], at[1]);
     let mut a = app::App {
-        root: root.into(), map, ground, camera: camera::spawn(&map.sheet, &streamer, &start), streamer, controls: Default::default(), settings,
+        root: root.into(), sound: None, awake: true, map, ground, camera: camera::spawn(&map.sheet, &streamer, &start), streamer, controls: Default::default(), settings,
         weather: weather::begin(first.weather, first.wind, past),
         font: Default::default(), notice: String::new(), noticed: 0, feedback: Default::default(), speed: 0.0, light: first.light, film: first.film, hours: 0.0, animation: 0.0,
         bench: frame::Benchmark { seconds: o.bench, ..Default::default() }, ease: 1.0, took: 0.0, settled: 0, landing: 0.0, extent: first.size, opened, last: now, titled: now,
@@ -157,6 +159,7 @@ fn fly(root: &str, options: Options, map: &map::Map, ground: &[i16], past: &syno
     };
     a.set_hours(a.options.first().hours());
     if a.options.reply { serve::say(unsafe { UnixStream::from_raw_fd(0) }, &format!("OK rebuilt, and running again after {} ms", (app::now() - opened) / 1_000_000)) }
+    if a.options.interactive() { match sound::open(root) { Ok(s) => a.sound = Some(s), Err(e) => eprintln!("the world is silent: {e}") } }
     if a.options.open_map { a.show(controls::Screen::Map) }
     let (mut events, mut wait) = ([Default::default(); 256], 0);
     loop {

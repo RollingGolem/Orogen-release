@@ -6,13 +6,14 @@ use std::f64::consts::PI;
 macro_rules! keys { ($($NAME:ident $code:literal)*) => { $(pub const $NAME: u32 = $code;)* } }
 keys! {
     ESCAPE 1 BACKSPACE 14 W 17 EARLIER 26 LATER 27 ENTER 28 CTRL 29 A 30 S 31 D 32 F 33 G 34 L 38 SHIFT 42 V 47 M 50 RIGHT_SHIFT 54 SPACE 57
-    F1 59 F2 60 F3 61 F5 63 F8 66 F11 87 PAD_ENTER 96 RIGHT_CTRL 97 HOME 102 LEFT 105 RIGHT 106 END 107
+    F1 59 F2 60 F3 61 F5 63 F8 66 F10 68 F11 87 PAD_ENTER 96 RIGHT_CTRL 97 HOME 102 LEFT 105 RIGHT 106 END 107
 }
 
 #[derive(Clone, Copy, Default, PartialEq)]
 pub enum Screen {
     #[default] World,
     Menu,
+    Settings,
     Map,
     /// Writing a report on the frame, with the world held still.
     Feedback,

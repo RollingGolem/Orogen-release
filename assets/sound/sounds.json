@@ -1,0 +1,16 @@
+{"sounds": [
+  {"name": "wind", "sound": "wind/open", "loop": true},
+  {"name": "gale", "sound": "wind/mountain", "loop": true},
+  {"name": "leaves", "sound": "wind/trees", "loop": true},
+  {"name": "surf", "sound": "waves/sand", "loop": true},
+  {"name": "breakers", "sound": "waves/rocks", "loop": true},
+  {"name": "brook", "sound": "stream/brook", "loop": true},
+  {"name": "river", "sound": "stream/river", "loop": true},
+  {"name": "rain", "sound": "rain/street", "loop": true},
+  {"name": "rain-leaves", "sound": "rain/leaves", "loop": true},
+  {"name": "rain-water", "sound": "rain/water", "loop": true},
+  {"name": "thunder-near", "sound": "thunder/crack"},
+  {"name": "thunder", "sound": "thunder/clap"},
+  {"name": "thunder-roll", "sound": "thunder/roll"},
+  {"name": "thunder-far", "sound": "thunder/distant"}
+]}

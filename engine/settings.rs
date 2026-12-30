@@ -9,6 +9,10 @@ defaults! {
         /// Multiplies the mouse's turn rate.
         sensitivity: f64 = 1.0,
         fullscreen: bool,
+        /// Rows of pixels, or 0 for as many as the window has.
+        rows: u32,
+        /// How loud the world is, from 0 to 1.
+        volume: f64 = 0.7,
         hud: bool = true,
     }
 }
@@ -26,6 +30,8 @@ pub fn load() -> Settings {
             "fov" => s.fov = v,
             "sensitivity" => s.sensitivity = v,
             "fullscreen" => s.fullscreen = v != 0.0,
+            "rows" => s.rows = v as u32,
+            "volume" => s.volume = v.clamp(0.0, 1.0),
             "hud" => s.hud = v != 0.0,
             _ => {}
         }
@@ -35,7 +41,8 @@ pub fn load() -> Settings {
 
 impl Settings {
     pub fn save(&self) {
-        let text = format!("fov {}\nsensitivity {}\nfullscreen {}\nhud {}\n", self.fov, self.sensitivity, self.fullscreen as u8, self.hud as u8);
+        let text = format!("fov {}\nsensitivity {}\nfullscreen {}\nrows {}\nvolume {}\nhud {}\n", self.fov, self.sensitivity, self.fullscreen as u8, self.rows,
+            self.volume, self.hud as u8);
         let folder = folder();
         if fs::create_dir_all(&folder).and_then(|_| fs::write(folder + "/settings", text)).is_err() { eprintln!("settings were not saved") }
     }

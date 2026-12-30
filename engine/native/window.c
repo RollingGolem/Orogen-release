@@ -35,8 +35,14 @@ static int32_t logical[2], told[2], wished[2];
 static uint32_t scale = 120;
 static uint32_t asked[2]; // The pixels that the engine asked for last.
 static bool chosen;       // They are what is shown, at any scale.
+static uint32_t rows;     // Of pixels, as a person set them for any size of the window, or 0 for its own.
+static bool filling, fills; // The compositor gives the size, in fullscreen, maximised or tiled, and is about to.
 static bool configured, suspends, captured;
 static uint32_t entered; // Serial of the pointer's last entry.
+
+// The screens in pixels, and the one that the window came to last.
+static struct { struct wl_output *output; int32_t size[2]; bool upright; } screens[8];
+static uint32_t screen_count, screen;
 
 static struct xkb_context *xkb;
 static struct xkb_keymap *keymap;
@@ -82,12 +88,16 @@ static void choose(uint32_t width, uint32_t height) {
     wp_viewport_set_destination(viewport, logical[0], logical[1]);
 }
 
-/// Fills the size that the compositor gave.
+/// Fills the size that the compositor gave. Where the frame has fewer rows than that, the compositor enlarges it.
 static void follow(void) {
     chosen = false;
     for (int k = 0; k < 2; k++) {
         logical[k] = told[k];
         window.size[k] = (logical[k] * scale + 60) / 120;
+    }
+    if (filling && rows && rows < window.size[1]) {
+        window.size[0] = (window.size[0] * rows / window.size[1] + 1) & ~1u;
+        window.size[1] = rows;
     }
     wp_viewport_set_destination(viewport, logical[0], logical[1]);
 }
@@ -101,21 +111,39 @@ static void on_scale(void *, struct wp_fractional_scale_v1 *, uint32_t to) {
 static void on_toplevel(void *, struct xdg_toplevel *, int32_t width, int32_t height, struct wl_array *states) {
     wished[0] = width;
     wished[1] = height;
-    suspends = false;
+    suspends = fills = false;
     uint32_t *state;
-    wl_array_for_each(state, states) suspends |= *state == XDG_TOPLEVEL_STATE_SUSPENDED;
+    wl_array_for_each(state, states) {
+        suspends |= *state == XDG_TOPLEVEL_STATE_SUSPENDED;
+        fills |= *state == XDG_TOPLEVEL_STATE_FULLSCREEN || *state == XDG_TOPLEVEL_STATE_MAXIMIZED ||
+                 (*state >= XDG_TOPLEVEL_STATE_TILED_LEFT && *state <= XDG_TOPLEVEL_STATE_TILED_BOTTOM);
+    }
 }
 
 static void on_surface(void *, struct xdg_surface *surface, uint32_t serial) {
     xdg_surface_ack_configure(surface, serial);
     configured = true;
     window.hidden = suspends;
-    if (!memcmp(wished, told, sizeof told)) return;
+    bool same = fills == filling;
+    filling = fills;
+    if (same && !memcmp(wished, told, sizeof told)) return;
     memcpy(told, wished, sizeof told);
     // The compositor leaves the size to a window that opened in fullscreen and leaves it.
     if (!told[0] || !told[1]) {
         if (!chosen) choose(asked[0], asked[1]);
-    } else if (memcmp(logical, told, sizeof told)) follow();
+    } else if (!same || memcmp(logical, told, sizeof told)) follow();
+}
+
+static void on_mode(void *data, struct wl_output *, uint32_t flags, int32_t width, int32_t height, int32_t) {
+    if (flags & WL_OUTPUT_MODE_CURRENT) memcpy(screens[(size_t)data].size, (int32_t[]){width, height}, sizeof screens->size);
+}
+
+static void on_turned(void *data, struct wl_output *, int32_t, int32_t, int32_t, int32_t, int32_t, const char *, const char *, int32_t turn) {
+    screens[(size_t)data].upright = turn & 1;
+}
+
+static void on_screen(void *, struct wl_surface *, struct wl_output *output) {
+    for (uint32_t k = 0; k < screen_count; k++) if (screens[k].output == output) screen = k;
 }
 
 static void on_close(void *, struct xdg_toplevel *) { tell((Event){EVENT_CLOSE}); }
@@ -272,6 +300,12 @@ static void on_global(void *, struct wl_registry *registry, uint32_t name, const
     TAKE(constraints, zwp_pointer_constraints_v1, 1)
     TAKE(relatives, zwp_relative_pointer_manager_v1, 1)
 #undef TAKE
+    if (!strcmp(interface, wl_output_interface.name) && screen_count < COUNT(screens)) {
+        static const struct wl_output_listener OUTPUT = {.geometry = on_turned, .mode = on_mode};
+        struct wl_output *output = wl_registry_bind(registry, name, &wl_output_interface, 1);
+        screens[screen_count].output = output;
+        wl_output_add_listener(output, &OUTPUT, (void *)(size_t)screen_count++);
+    }
 }
 
 static void alive(int result) {
@@ -291,6 +325,8 @@ void window_open(uint32_t width, uint32_t height, bool decorated, bool fullscree
     if (accents) compose = xkb_compose_state_new(accents, 0);
 
     window.surface = wl_compositor_create_surface(compositor);
+    static const struct wl_surface_listener SHOWN = {.enter = on_screen, .leave = IGNORE};
+    wl_surface_add_listener(window.surface, &SHOWN, nullptr);
     viewport = wp_viewporter_get_viewport(viewporter, window.surface);
     static const struct wp_fractional_scale_v1_listener SCALE = {on_scale};
     static const struct xdg_wm_base_listener SHELL = {on_ping};
@@ -335,6 +371,20 @@ size_t window_poll(Event *out, size_t capacity, uint32_t wait) {
 
 void window_resize(uint32_t width, uint32_t height) {
     if (window.size[0] != width || window.size[1] != height) choose(width, height);
+}
+
+bool window_screen(uint32_t size[2]) {
+    int32_t *of = screens[screen].size;
+    size[0] = of[screens[screen].upright];
+    size[1] = of[!screens[screen].upright];
+    return filling;
+}
+
+void window_resolve(uint32_t to) {
+    uint32_t size[2];
+    rows = to;
+    if (window_screen(size)) follow();
+    else if (rows && size[1]) choose((size[0] * rows / size[1] + 1) & ~1u, rows);
 }
 
 void window_capture(bool on) {

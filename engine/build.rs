@@ -101,5 +101,5 @@ fn main() {
         for object in objects { println!("cargo::rustc-link-arg-bins={}", object.join().unwrap().display()) }
     });
     // After the objects, for GNU ld passes over a library that nothing before it asks for.
-    for library in ["vulkan", "wayland-client", "xkbcommon"] { println!("cargo::rustc-link-arg-bins=-l{library}") }
+    for library in ["vulkan", "wayland-client", "xkbcommon", "pulse-simple"] { println!("cargo::rustc-link-arg-bins=-l{library}") }
 }

@@ -1,0 +1,6 @@
+{"name": "great_fall", "says": "a waterfall", "kind": "ambience", "dur": 16.0, "layers": [
+  {"sound": "stream/brook", "dur": 16.0, "pitch": -4.0, "gain": 0.0},
+  {"sound": "faucet/run", "pitch": -9.0, "gain": -5.0, "fade_in": 0.4, "fade_out": 0.6, "events": {"count": 6, "gap": 2.6}},
+  {"source": "noise", "color": "pink", "dur": 16.0, "lowpass": 5000.0, "highpass": 250.0, "gain": -10.0},
+  {"sound": "splash/plunge", "pitch": -5.0, "at": 0.8, "gain": -14.0, "events": {"count": 8, "gap": 1.9, "loose": 0.8}}
+]}
