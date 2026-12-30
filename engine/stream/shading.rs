@@ -89,7 +89,7 @@ impl Streamer<'_> {
             if t.layer == NONE || t.last_terrain != self.tick || old == current { continue }
             if old.sun != current.sun { s.stale += 1 }
             let slot = (t.id.level as usize) << 12 | k;
-            if old.sun == 0 { s.order.push(slot) } else { s.due.push(if old.sun == current.sun { 1 << 62 | old.tick << 17 } else { 0 } | slot as u64) }
+            if old.sun == 0 { s.order.push(slot) } else { s.due.push(((old.sun == current.sun) as u64) << 62 | old.tick << 17 | slot as u64) }
         }
 
         // Always shade new layers. Spend the remaining budget on old suns, then old ticks.
