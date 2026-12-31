@@ -27,17 +27,19 @@ void bake_noise(void) {
     last_sky.drawn = false;
 }
 
-/// Refreshes a strip of the dome each frame, and all of it on cuts and fast flights. Then takes the light at the camera,
+/// Refreshes a strip of the dome every other frame, and all of it on cuts and fast flights. Then takes the light at the camera,
 /// whose haze the sky passes of the next frame read.
 void draw_sky(const Globals *g) {
     static const struct { uint32_t image; Pipeline pipeline; } TABLES[] = {
         {BIND_TRANSMITTANCE, TRANSMITTANCE}, {BIND_SCATTERED, SCATTERED}, {BIND_SKYLIGHT, SKYLIGHT}}; // Each samples the ones before it.
     bool steady = g->history > 0 && sqrtf(dot3(g->motion, g->motion)) < fmaxf(1.5f, 0.01f * view.above), cloudy = g->weather_on > 0;
     bool same = last_sky.drawn && last_sky.cloudy == cloudy && dot3(last_sky.sun, g->sun) > 0.9999f; // Another lamp changes it at once.
+    bool all = !steady || !same, odd = (uint32_t)g->jitter_index % 2;
     // The haze changes over kilometres, so one table a frame will do.
     for (uint32_t i = 0; i < COUNT(TABLES); i++)
-        if (!steady || !same || i == (uint32_t)g->jitter_index % COUNT(TABLES)) fill(TABLES[i].image, TABLES[i].pipeline);
-    if (g->sun[2] > 0) {
+        if (all || i == (uint32_t)g->jitter_index % COUNT(TABLES)) fill(TABLES[i].image, TABLES[i].pipeline);
+    // Clouds drift by less than the texels of their shadows, so these take turns with the dome.
+    if (g->sun[2] > 0 && (all || odd)) {
         fill(BIND_SHEET_SHADOW, SHEET_SHADOW);
         fill(BIND_CLOUD_SHADOW, CLOUD_SHADOW);
     }
@@ -45,10 +47,12 @@ void draw_sky(const Globals *g) {
     dispatch(AERIAL, LAYOUT_AERIAL_SIDE / LAYOUT_VOLUME_GROUP, LAYOUT_AERIAL_SIDE / LAYOUT_VOLUME_GROUP, 1);
     static_assert(LAYOUT_DOME_SIDE % (LAYOUT_DOME_STRIPS * LAYOUT_SKY_GROUP) == 0);
     constexpr uint32_t SIDE = LAYOUT_DOME_SIDE / LAYOUT_SKY_GROUP;
-    dispatch(DOME, SIDE, SIDE / LAYOUT_DOME_STRIPS, same && steady ? 1 : LAYOUT_DOME_STRIPS);
-    // Rough water mirrors it blurred.
-    depend(COMPUTE, COPY);
-    filter_mips(BIND_DOME, 1);
+    if (all || !odd) {
+        dispatch(DOME, SIDE, SIDE / LAYOUT_DOME_STRIPS, all ? LAYOUT_DOME_STRIPS : 1);
+        // Rough water mirrors it blurred.
+        depend(COMPUTE, COPY);
+        filter_mips(BIND_DOME, 1);
+    }
     memcpy(last_sky.sun, g->sun, sizeof last_sky.sun);
     last_sky.cloudy = cloudy;
     last_sky.drawn = true;
@@ -89,16 +93,18 @@ static const Surface THIRD[] = {
     {LAYOUT_KIND_MEADOW, LIGHT_GROUND, "ground"}, {LAYOUT_KIND_CRAG, LIGHT_GROUND, "ground"},
     {LAYOUT_KIND_ALP, LIGHT_GROUND, "ground"},    {LAYOUT_KIND_BANK, LIGHT_GROUND, "ground"},
     {LAYOUT_KIND_ICE, LIGHT_GROUND, "ground"}};
-static const Surface AIRS[] = {{LAYOUT_KIND_LAKE, AIR_LAKES, "air"}, {LAYOUT_KIND_LAKE, AIR_SHORES, "air"}, {LAYOUT_KIND_SKY, AIR_SKY, "air"}};
 constexpr uint32_t KINDS = LAYOUT_KIND_CLOUD;
 /// A `VkDispatchIndirectCommand`, then the exact pixel count.
 typedef uint32_t Tally[4];
+
+/// Runs the bound pipeline over all pixels of a kind.
+static void over(uint32_t kind) { vkCmdDispatchIndirect(cmd, buffers[0][BIND_COUNTS].buffer, (kind - 1) * sizeof(Tally)); }
 
 static void shade(const Surface *surfaces, uint32_t count) {
     for (const Surface *s = surfaces; s < surfaces + count; s++) {
         bind_compute(s->pipeline);
         push(s->kind);
-        vkCmdDispatchIndirect(cmd, buffers[0][BIND_COUNTS].buffer, (s->kind - 1) * sizeof(Tally));
+        over(s->kind);
         if (s + 1 == surfaces + count || strcmp(s->pass, s[1].pass)) mark(s->pass);
     }
 }
@@ -142,7 +148,13 @@ void draw_air(const Globals *g) {
     drawn.cloudy = cloudy;
     mark("clouds");
     depend(COMPUTE, SHADERS);
-    shade(AIRS, COUNT(AIRS));
+    shade(&(Surface){LAYOUT_KIND_SKY, AIR_SKY, "air"}, 1);
+    bind_compute(AIR_LAKES);
+    // Lanes that look through more pixels each leave more passes to do.
+    for (uint32_t pass = 0; pass < (g->ease > LAYOUT_LATE ? 4 : 2); pass++) {
+        push(pass);
+        over(LAYOUT_KIND_LAKE);
+    }
     dispatch(AIR_LAND, div_ceil(extent.width, LAYOUT_RESOLVE_SIDE), div_ceil(extent.height, LAYOUT_RESOLVE_SIDE), 1);
     depend(COMPUTE, COMPUTE);
     shade(&(Surface){LAYOUT_KIND_LAKE, REST_LAKES, "air"}, 1);

@@ -38,6 +38,7 @@ float2 onSheet(float2 rel) { return (g.rootUv - 0.5) * ROOT + sheetOf(rel); }
 struct CloudSpot {
     float3 near, far;
     float afar;
+    float high; // How far the eye takes in a whole deck at once.
 };
 static const float2 AT_REST = float2(5012216, 2184532); // The swing's, over the Faroes, whose sky was matched with a photograph.
 
@@ -45,9 +46,9 @@ CloudSpot spotAt(float2 rel, float pixel) {
     float reach = 2.5 * length(rel) * pow(g.scale * length(g.lattice[1].zw), 1.0 / 3);
     float2 off = onSheet(rel) - AT_REST;
     float swing = 16000 * (2 - cos(dot(off, float2(4.0e-5, 1.9e-5))) - cos(dot(off, float2(-2.6e-5, 4.7e-5))));
-    CloudSpot s = { float3(cloudField(rel), swing), 0, saturate(max(pixel / 90 - 0.7, 2 * reach - 1)) };
+    CloudSpot s = { float3(cloudField(rel), swing), 0, saturate(max(pixel / 90 - 0.7, 2 * reach - 1)), smoothstep(12, 90, pixel) };
     // From beneath, the wind carries those along the axes of the noise, which join where the drift wraps.
-    if (s.afar > 0) s.far = oblique(onEarth(rel)) - (pixel > 0 ? 0 : float3(g.cloudDrift, 0));
+    if (max(s.afar, s.high) > 0) s.far = oblique(onEarth(rel)) - (pixel > 0 ? 0 : float3(g.cloudDrift, 0));
     return s;
 }
 
@@ -145,9 +146,25 @@ struct Rolls {
     float wide, cloud, most;
 };
 
+// Seen from high above, a deck parts on every scale at once, from banks down to shreds, and the broad swirls draw the finer ones out. It strays as far
+// from its mean as the broad rolls do.
+float parted(CloudSpot s, float footprint) {
+    float3 bend = 0;
+    float sum = 0;
+    [unroll] for (int k = 0; k < 4; k++) {
+        float period = 170000 / pow(2.6, k), kept = bandFade(period, footprint);
+        if (kept <= 0) break;
+        bend = noiseVolume.SampleLevel(s.far / period + 0.37 * k + 0.5 * bend, 0).xyz - GRAINS;
+        sum += kept * (0.6 - 0.08 * k) * bend.x;
+    }
+    return sum;
+}
+
 Rolls rollsAt(CloudSpot s, float altitude, float footprint, Conditions c) {
     float3 broad = broadRolls(s);
-    Rolls r = { float3(s.near.xy, altitude), skyNoise(s, 4096, float3(0.6 * broad.xy, 0.11)) - GRAINS, 7 * bandFade(32768, footprint) * broad.x, c.cloud, sheetDepth(c) };
+    float wide = bandFade(32768, footprint) * broad.x;
+    if (s.high > 0) wide = lerp(wide, parted(s, footprint), s.high) * rsqrt(1 - 2 * s.high * (1 - s.high));
+    Rolls r = { float3(s.near.xy, altitude), skyNoise(s, 4096, float3(0.6 * broad.xy, 0.11)) - GRAINS, 7 * wide, c.cloud, sheetDepth(c) };
     return r;
 }
 
@@ -200,8 +217,11 @@ float2 towerDepth(CloudSpot s, float altitude, float height, float footprint, fl
     float2 bend = skyNoise(s, 16384, float3(0, 0, 0.21)).xy - GRAIN;
     // The wind aloft leans it over.
     float2 lean = height * height * 3200 * cmul(g.cloudAxes.zw, g.gustWay);
-    float core = smoothstep(0.34, 0.86, skyNoise(s, CLOUD_PERIOD, float3(0.05 * bend - lean / CLOUD_PERIOD, 0.87)).z);
-    float ends = 1.3 * smoothstep(0.90, 1, height), least = 0.30 + 0.34 * height - 0.42 * smoothstep(0.66, 0.90, height);
+    float stand = skyNoise(s, CLOUD_PERIOD, float3(0.05 * bend - lean / CLOUD_PERIOD, 0.87)).z;
+    // From high above one sees them crowd together in clusters, with none between, and their domes in place of single anvils.
+    if (s.high > 0) stand += s.high * (0.8 * (noiseVolume.SampleLevel(s.far / 190000 + 0.13, 0).z - 0.5) + 0.7 * (noiseVolume.SampleLevel(s.far / 71000 + 0.57, 0).z - 0.5) - 0.3 * (stand - 0.5));
+    float core = smoothstep(0.34, 0.86, stand);
+    float ends = 1.3 * smoothstep(0.90, 1, height), least = 0.30 + 0.34 * height - lerp(0.42, 0.08, s.high) * smoothstep(0.66, 0.90, height);
     // The fewer there are the thinner they stand, down to none.
     float depth = core - least - 0.5 * (1 - share) - 0.8 * smoothstep(0.3, 0, share);
     // Farther out than its billows reach.
@@ -244,7 +264,7 @@ Met meet(CloudSpot s, float altitude, float from, float to, float footprint, Con
         float off = max(-depth.y, 0);
         met.clear = off * (700 + 2200 * off);
         // Where it spreads out it thins to a veil of ice.
-        met.stands = pow(smoothstep(0, 0.10 + saturate(footprint / 4000) * 0.2 + 0.4 * spreads, depth.x), 1 + 2 * spreads) * smoothstep(0, 300, above);
+        met.stands = pow(smoothstep(0, 0.10 + saturate(footprint / 4000) * 0.2 + 0.4 * max(spreads, 0.6 * s.high), depth.x), 1 + 2 * spreads) * smoothstep(0, 300, above);
         // Between those that do not rain yet the sky shows. The sheet closes under each.
         foot = conditions.tower * smoothstep(-0.2, 0.05, depth.y);
         conditions.cloud = lerp(conditions.cloud * lerp(1, 0.4, conditions.tower * saturate(1 - 8 * conditions.rain)), 1, foot);
@@ -515,10 +535,10 @@ float cloudSunDepth(CloudSpot s, float altitude, float footprint, Conditions con
     // The steps widen into the bank. All of them count: a sum that stopped once it was dark would leave a rim about each place where it did.
     float end = (cloudBase() + g.cloudDeep - altitude) / max(sun.z, 1e-3);
     float opticalDepth = 0, start = 0, stride = 100;
-    float3 sunward = s.afar > 0 ? oblique(toEarth(g.sun)) : 0;
+    float3 sunward = max(s.afar, s.high) > 0 ? oblique(toEarth(g.sun)) : 0;
     [loop] for (int k = 0; k < 4 && start < end; k++) {
         float span = min(stride, end - start), dist = start + 0.5 * span;
-        CloudSpot spot = { s.near + float3(cloudWay(sun.xy * dist), 0), s.far + sunward * dist, s.afar };
+        CloudSpot spot = { s.near + float3(cloudWay(sun.xy * dist), 0), s.far + sunward * dist, s.afar, s.high };
         opticalDepth += span * meet(spot, altitude + sun.z * dist, altitude + sun.z * start, altitude + sun.z * (start + span), max(footprint, 0.25 * span), conditions).shade;
         start += stride;
         stride *= 2.6;
@@ -988,10 +1008,18 @@ void layClouds(uint3 id : SV_DispatchThreadID) {
         away = min(min(past.x, past.y), min(past.z, past.w));
     }
     float kind = far < FAR ? -1 : 1;
+    // One that hangs behind the ground here does not show, and there the ground tells how the place has moved.
+    if (kind < 0 && exp2(away) > far) away = SKY_DEPTH;
     if (away < SKY_DEPTH) old = previousScreen(normalize(dir) * exp2(away) - float3(g.wind * g.timeStep, 0), false);
+    else if (kind < 0) old = previousScreen(normalize(dir) * far, false);
     float moves = 0;
-    // Nothing may have stood before it. For the sky its notes tell that.
-    if (cloudsHold > 0 && old.z > 0 && all(old.xy > 0) && all(old.xy < 1) && (kind > 0 || away >= SKY_DEPTH || all(history.GatherAlpha(old.xy) > log2(old.z) - 0.05))) {
+    bool same = cloudsHold > 0 && old.z > 0 && all(old.xy > 0) && all(old.xy < 1);
+    if (same && kind < 0) {
+        // Nothing may have stood before it, nor may much more or less of the clouds have shown before other ground. For the sky its notes tell that.
+        float4 past = history.GatherAlpha(old.xy);
+        same = all(past > log2(old.z) - 0.05) && all(abs(past - log2(far / length(dir))) < 0.5);
+    }
+    if (same) {
         float2 uv = (0.5 * old.xy * g.screen + 0.25) / size, corner = floor(uv * size - 0.5);
         float4 shares = bilinearWeights(uv * size - 0.5 - corner), core, sum = 0, least = FAR, most = 0;
         float share = 0;
@@ -1016,7 +1044,8 @@ void layClouds(uint3 id : SV_DispatchThreadID) {
             moves = away < SKY_DEPTH ? saturate(0.25 * length(old.xy * g.screen - pixel) - 0.06 + 10 * g.flash) : 1;
             // Sharper than the four about it would leave a black line along each rim in the sun.
             seen = whole ? clamp(crisply(lastClouds, uv, size, core), least, most) : sum / share;
-            if (told) seen = lerp(seen, clamp(seen, mean - spread, mean + spread), moves);
+            // While the eye moves, what stood before the sky a moment ago must not leave its trace there.
+            if (told) seen = lerp(seen, clamp(seen, mean - spread, mean + spread), max(moves, smoothstep(0, 0.05, length(g.motion))));
         }
         age = clamp(age, 0, lerp(cloudsHold, 3, moves));
     }
@@ -1085,7 +1114,7 @@ float4 closing(float4 clouds) { return clouds * lerp(1, 1 / max(clouds.a, 1e-3),
 [shader("compute")]
 [numthreads(LAYOUT_SKY_GROUP, LAYOUT_SKY_GROUP, 1)]
 void domeCompute(uint3 id : SV_DispatchThreadID) {
-    uint strip = (uint(g.jitterIndex) + id.z) % LAYOUT_DOME_STRIPS;
+    uint strip = (uint(g.jitterIndex) / 2 + id.z) % LAYOUT_DOME_STRIPS;
     uint2 pixel = id.xy + uint2(0, strip * (LAYOUT_DOME_SIDE / LAYOUT_DOME_STRIPS));
     // A paraboloid has no corners on the horizon, where a blur would mix in the sky from high above. Past its rim runs on what stands a degree
     // over it: a level ray would leave the deck of clouds behind.

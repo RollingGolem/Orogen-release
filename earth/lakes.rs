@@ -2140,7 +2140,11 @@ fn listed(e: &Earth, book: &Book, edits: &[Edit], near: impl Fn([i32; 4]) -> boo
     each("dry", &land, &|l| dried(e, book, l));
     each("sea", &outline, &|l| {
         let (mut v, some) = outlined(e, book, l, 2);
-        for k in 0..some.len() { if some[k] { (v.new[k], v.kinds[k]) = (0, SEA) } }
+        // The water about it is a lake's where there is no sea.
+        let mut lake: Vec<u16> = (0..some.len()).filter(|&k| v.kind[k] == LAKE).map(|k| v.code[k]).collect();
+        lake.sort_unstable();
+        let water = if v.kind.contains(&SEA) || lake.is_empty() { (0, SEA) } else { (lake[lake.len() / 2], LAKE) };
+        for k in 0..some.len() { if some[k] { (v.new[k], v.kinds[k]) = water } }
         v.changes()
     });
     each("top", &|l| spot(l, l.number(2) as i32), &|l| top(e, book, l));

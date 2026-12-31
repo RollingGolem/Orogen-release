@@ -106,8 +106,8 @@ Material bareIce(Shading x, Footprint f, GroundUV uv, float3 p, float3 local, Gr
     }
     m.ao = min(m.ao, ao);
     m.sunOcclusion = max(m.sunOcclusion, shadow);
-    // Rubble that it has carried comes to light along its margin, and buries all but its ponds and cliffs down the valley where mountains shed it.
-    float strewn = max(0.55 - lie.inside / 45, 1.9 * lie.strewn) + 2.2 * (n.broad.x - GRAIN.x) + 1.8 * (n.mid.y - GRAIN.y) + 1.0 * (n.knob.x - GRAIN.x);
+    // Rubble that it has carried comes to light along its margin, and lies thinner in the windows of the moraine that mountains shed on it.
+    float strewn = max(0.55 - lie.inside / 45, 0.5 * lie.strewn) + 2.2 * (n.broad.x - GRAIN.x) + 1.8 * (n.mid.y - GRAIN.y) + 1.0 * (n.knob.x - GRAIN.x);
     float rubble = patchCover(saturate(strewn * melt), saturate(0.5 + 1.2 * (n.fine.y - GRAIN.y) + 1.0 * (n.tiny.x - GRAIN.x)), 0.12 + 0.2 * saturate(pixel)) * (1 - wall) * (1 - water.x);
     if (rubble > 0) {
         float3 grit = lerp(rock.dark, rock.light, 0.38 + 0.3 * (n.knob.x - GRAIN.x)) * 0.68;

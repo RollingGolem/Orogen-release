@@ -187,7 +187,7 @@ Pictures, benchmarks and servers are silent. Nor is anything heard over the map 
 - A worker pool runs worldgen. The frame never waits, for a tile's parent is always resident.
 - About the eye the sheet is laid on a stereographic map in metres, and from there each vertex is lifted onto the sphere. Light, shadows and rays all live in that one straight space.
 - Built models are cached in `target/orogen-cache` by a hash of what they are made from.
-- `pace` in [`frame.rs`](engine/frame.rs) cuts plants coarser once the GPU takes more than 14.6 ms. Pictures always show everything.
+- `pace` in [`frame.rs`](engine/frame.rs) cuts plants coarser once the GPU takes more than 14.6 ms. Where that falls short, water shades one pixel in four in place of two. Pictures always show everything.
 
 ### Frame times
 

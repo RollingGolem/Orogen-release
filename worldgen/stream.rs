@@ -3,7 +3,7 @@ use super::earth::layers::{self, ABREAST, RIM};
 use super::map::{Map, Survey};
 use super::noise::ramp;
 use super::shores;
-use super::spatial::{BAND, Footprint, Stroke, Strokes, dist2, half_width, heading, strokes};
+use super::spatial::{BAND, Footprint, Segment, Stroke, Strokes, below, dist2, half_width, heading, segment, strokes};
 use super::tile::{DRY, Id, SUNK, Tile, eight, metres, mm};
 use crate::catalog::layout::{DRAINED, HALO, S};
 use crate::catalog::par;
@@ -119,6 +119,10 @@ const BRIM: f32 = 0.3;
 /// Metres that a bridge or a dam stands over the water at most, and that it spans along it.
 const BRIDGE: f32 = 25.0;
 const SPAN: f32 = 24.0;
+/// Metres that the bed of a brook lies below its line at most, for that is laid on cells of `LINED`, which its banks raise.
+const SUNKEN: f32 = 3.0;
+/// Metres past its banks within which the water of a river lies on its line.
+const MARGIN: f32 = 30.0;
 /// Metres over a river, wide or narrow, below which what stands in it is noise and no bank.
 const SHOAL: f32 = 1.0;
 const HUMP: f32 = 3.0;
@@ -174,6 +178,10 @@ struct Site<'a> {
     ground: Vec<i32>,
     /// The lowest of each sample of it and those next to the east, the north and the north-east, where rivers look for that.
     lowest: Vec<i32>,
+    /// The water of the parent there, where any was measured.
+    above: Vec<i32>,
+    /// What steep brooks run down to.
+    rivers: Vec<(Segment, Channel)>,
 }
 
 /// Whether the ground about a sample lies deeper than a survey tells the surface of water.
@@ -186,6 +194,7 @@ fn sounded(ground: &[i32], at: usize, level: i32) -> bool {
 pub fn carve_channels(parent: &Tile, id: Id, streams: &[Stream], survey: &Survey, still: &[i32], height: &mut [i32], water: &mut Vec<i32>) {
     let cell = id.cell() as f32;
     let (known, own) = (&survey.known[..], &survey.share[..]);
+    let above = if own.is_empty() { Vec::new() } else { water.clone() };
     if !own.is_empty() && !water.is_empty() {
         for (k, water) in water.iter_mut().enumerate().filter(|&(k, _)| own[k] > 127) {
             let at = (k / S + RIM - HALO) * layers::W + k % S + RIM - HALO;
@@ -222,7 +231,9 @@ pub fn carve_channels(parent: &Tile, id: Id, streams: &[Stream], survey: &Survey
         if c.depth >= 0.0025 { cuts.push(c) }
     }
     let surveyed = !own.is_empty() && !ways.is_empty();
-    let mut site = Site { id, cell, parent, known, own, ground: Vec::new(), lowest: Vec::new() };
+    let mut site = Site { id, cell, parent, known, own, ground: Vec::new(), lowest: Vec::new(), above, rivers: Vec::new() };
+    let steep = id.level > DRAINED && ways.iter().any(|c| c.steep);
+    if steep { site.rivers = ways.iter().filter(|c| !c.steep).map(|c| (segment(c.stream.a, c.stream.b), *c)).collect() }
     if surveyed {
         site.ground = survey.ground.clone();
         for (g, &w) in site.ground.iter_mut().zip(still) { if w > SUNK { *g = (*g).max(w - mm(BRIM)) } }
@@ -248,12 +259,24 @@ pub fn carve_channels(parent: &Tile, id: Id, streams: &[Stream], survey: &Survey
         draw(&led, &ways, height, |c, s| site.smooth(c, s, water));
         draw(&led, &ways, water, |c, s| site.settle(c, s, height));
     }
-    if id.level > DRAINED && ways.iter().any(|c| c.steep) {
+    if ways.iter().any(|c| !c.fresh) { draw(&nearest(false, &|c| c.half + MARGIN), &ways, water, |c, s| site.stage(c, s)) }
+    if steep {
         draw(&nearest(false, &|c| if c.steep { c.half + LAID } else { c.reach }), &ways, water, |c, s| site.cling(c, s, height));
     }
     draw(&site.lines(&cuts, |c| c.reach), &cuts, height, |c, s| site.cut(c, s, water));
     if surveyed { draw(&nearest(false, &|c| c.half + LAID), &ways, height, |c, s| site.sink(c, s, water)) }
     if water.iter().all(|&level| level == DRY) { water.clear() }
+}
+
+/// Wears away what a finer level has grown in the way of streams, for water runs over the `smooth` ground without climbing.
+pub fn clear(id: Id, streams: &[Stream], smooth: &[i32], height: &mut [i32]) {
+    let cell = id.cell() as f32;
+    let prints: Vec<_> = streams.iter().filter(|s| s.flow >= TRICKLE).map(|s| Footprint { a: s.a, b: s.b, radius: half_width(s.width(), cell) + 2.7 * cell }).collect();
+    if prints.is_empty() { return }
+    let lines = strokes(id, prints.clone());
+    par::chunks(height, BAND, |b, rows| lines.draw(b * BAND, rows, |k, s| {
+        s.value + (eight(smooth, s.index) - s.value) * s.distance.ramp(prints[k].radius, prints[k].radius - 2.0 * cell)
+    }));
 }
 
 fn draw(lines: &Strokes, channels: &[Channel], raster: &mut [i32], shape: impl Fn(&Channel, &Stroke) -> W + Sync) {
@@ -298,6 +321,20 @@ impl Site<'_> {
         (bank.le(self.cell) & grown(self.own, s.index).ge(0.5) & over).pick(full, s.value)
     }
 
+    /// Brings water that coarser cells smeared about a rapid down to the line of its river. What lies level is a lake beside it.
+    fn stage(&self, c: &Channel, s: &Stroke) -> W {
+        let over = grown(self.own, s.index).ge(0.5) & s.value.gt(c.line(s));
+        if c.fresh || c.steep || !over.any() { return s.value }
+        let (water, height) = (&self.parent.water, &self.parent.height);
+        let level = M::of(from_fn(|k| water.is_empty() || {
+            let first = self.id.between((s.index + k) % S, (s.index + k) / S, HALO)[0] - S - 1;
+            let mut wet = (0..16).map(|i| first + i / 4 * S + i % 4).filter(|&i| water[i] > height[i]).map(|i| water[i]);
+            let one = wet.next();
+            wet.all(|z| Some(z) == one)
+        }));
+        (over & !level).pick(c.line(s), s.value)
+    }
+
     /// Makes the ground within a measured river as even as its line, without pits and humps, unless it is a brook that fine cells tell well. Still
     /// water and the sea that it runs into keep their beds.
     fn smooth(&self, c: &Channel, s: &Stroke, water: &[i32]) -> W {
@@ -339,7 +376,7 @@ impl Site<'_> {
         // Between its banks it runs over ground that is higher than its line, but not than where it comes from.
         let over = bed.min(W::all(c.head));
         let floor = if c.steep { over.min(line + c.slope * (LINED + c.half + 2.0 * cell)) } else {
-            let low = if cell >= LINED || c.half > 1.6 * cell { line } else { self.lowest(c, s).max(line - 0.5).min(line + 0.5) };
+            let low = if cell >= LINED { line } else if c.half > 1.6 * cell { eight(&self.above, s.index) - c.brim } else { self.lowest(c, s).max(line - SUNKEN).min(line + 0.5) };
             s.distance.lt(c.half).pick(low.max(over), low)
         };
         // Still water tells its surface already.
@@ -361,8 +398,15 @@ impl Site<'_> {
         let (ground, bank) = (eight(height, s.index), c.half + 0.7 * self.cell);
         let free = grown(self.own, s.index).gt(0.5) & !open(s.value, ground);
         if !free.any() { return s.value }
-        // Above the brink its edge as well stays, up to the ground that holds it.
-        let held = self.rim(s.index).gt(s.value - 0.24 * self.cell) | s.value.gt(c.head - 1.0);
+        // Above the brink its edge as well stays, up to the ground that holds it, and so does the river below.
+        let mut held = self.rim(s.index).gt(s.value - 0.24 * self.cell) | s.value.gt(c.head - 1.0);
+        if (free & !held).any() {
+            for (way, r) in &self.rivers {
+                let (squared, fraction) = way.projections(&s.at);
+                let line = r.stream.level[0] + (r.stream.level[1] - r.stream.level[0]) * W::each(|k| fraction[k] as f32);
+                held = held | below(squared, ((r.half + MARGIN) as f64).powi(2)) & s.value.lt(line + BRIM);
+            }
+        }
         let bare = ground - 0.3;
         let film = bare + (c.brim + c.depth + 0.3) * s.distance.ramp(bank, c.half);
         let measured = grown(self.known, s.index).lt(0.5);

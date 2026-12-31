@@ -505,8 +505,9 @@ Load carriedAt(float3 at, float sea, float still) {
     float2 p = (sheet + fray - 6000 * GRAIN) * (LAYOUT_MAP / ROOT) - 0.5, whole = floor(p), part = p - whole;
     float2 code = waters.SampleLevel((whole + 0.5 + lerp(smoothstep(0.3, 0.7, part), part, sea)) / LAYOUT_MAP, 0);
     float stain = code.y * 255 / 127 - 1, mud = exp2(13 * code.x) - 1, tannin = exp2(5 * max(stain, 0)) - 1, flour = exp2(9 * max(-stain, 0)) - 1;
-    // A river and its lake can occupy the same 8 km pixel. Heavy silt settles first in still meltwater.
-    float melt = smoothstep(0.65, 3.25, flour) * still;
+    // A river and its lake can occupy the same 8 km pixel. Heavy silt settles first in still meltwater, but where a river
+    // brings much more mud than flour its pools stay brown.
+    float melt = smoothstep(0.65, 3.25, flour) * smoothstep(0.003, 0.006, flour * pow(mud + 1, -1.5)) * still;
     mud /= 1 + melt * (1 + 0.85 * mud);
     flour /= 1 + melt * 0.145 * flour;
     // In a heavy suspension multiple scattering washes the blue out of the milk.
@@ -650,19 +651,30 @@ float taggedDepth(float alpha) {
     return -alpha - SURGE;
 }
 
-// Water is shaded on every other pixel, in turn. Those that rest take the mean of the four beside them, where all of these hold water as well.
-static const int2 BESIDE[4] = { int2(-1, 0), int2(1, 0), int2(0, -1), int2(0, 1) };
+// Water is shaded on every other pixel, in turn, and on one in four while frames take far too long. Those that rest take the mean of the four nearest
+// that do not, where all of these hold water as well.
 
-// The turns shift against the eight offsets of the projection, all of which a pixel meets in time.
-bool restsAt(uint2 at) {
-    uint frame = uint(g.jitterIndex);
-    return g.history > 0 && ((at.x + at.y + frame - frame / 8) & 1) != 0;
+// How many pixels away from one that is due it lies to the east and the north. The turns shift against the eight offsets of the projection, all of
+// which a pixel meets in time.
+int2 restsBy(uint2 at) {
+    uint frame = uint(g.jitterIndex), turn = (frame + frame / 8) & 3;
+    if (g.history == 0) return 0;
+    if (g.ease > LAYOUT_LATE) return int2(at + uint2((turn + 1) >> 1, turn)) & 1;
+    return int2((at.x + at.y + frame - frame / 8) & 1, 0);
+}
+bool restsAt(uint2 at) { return any(restsBy(at) != 0); }
+
+// The four due pixels about one that rests.
+int2 dueBeside(uint2 at, uint k) {
+    int2 by = restsBy(at), side = int2(k & 1, k >> 1) * 2 - 1;
+    if (g.ease <= LAYOUT_LATE) return int2(at) + (k < 2 ? int2(side.x, 0) : int2(0, side.x));
+    return int2(at) + by * (all(by == 1) ? side : side.x);
 }
 
 bool waterRests(uint2 at) {
-    if (!restsAt(at) || taggedDepth(opaque.Load(int3(at, 0)).a) < 0.1) return false;
+    if (!restsAt(at) || taggedDepth(opaque.Load(int3(at, 0)).a) < (g.ease > LAYOUT_LATE ? 0.02 : 0.1)) return false;
     bool all = true;
-    [unroll] for (uint k = 0; k < 4; k++) all = all && opaque.Load(int3(int2(at) + BESIDE[k], 0)).a < 0;
+    [unroll] for (uint k = 0; k < 4; k++) all = all && opaque.Load(int3(dueBeside(at, k), 0)).a < 0;
     return all;
 }
 
@@ -943,7 +955,7 @@ void cascade(inout Waves w, inout Raster pool, float3 at, TileInstance tile, flo
     float height = g.eye.z + at.z, broken = smoothstep(0.7, 2, length(slope)), left = 0;
     if (leaps) {
         // The curtain spans no more than two of these cells.
-        Raster wide = rasterAt(tile, r.lattice, min(tileLevel(tile), DRAINED + 2));
+        Raster wide = rasterAt(tile, r.lattice, min(tileLevel(tile), DRAINED + 1));
         way = normalize(way);
         int4 above = waterPatch(offsetRaster(wide, way * (lip - wide.cell))), below = waterPatch(offsetRaster(wide, way * (max(lip, -3 * wide.cell) + 2.8 * wide.cell)));
         float top = max(max(above.x, above.y), max(above.z, above.w)) * MM, low = min(min(below.x, below.y), min(below.z, below.w)) * MM, drop = top - low;
@@ -1008,7 +1020,7 @@ float lakeDistance(View ray, float depth) {
 // The water table rounds a rapid over several reaches. Follow the head loss
 // along the current instead of painting the slope of each straight segment.
 float riverGrade(TileInstance tile, Raster r, Run run) {
-    Raster bed = rasterAt(tile, r.lattice, min(tileLevel(tile), DRAINED + 2));
+    Raster bed = rasterAt(tile, r.lattice, min(tileLevel(tile), DRAINED + 1));
     float2 delta = run.flow * (1.5 * bed.cell / max(length(run.flow), 1e-5));
     float2 levels;
     [unroll] for (uint k = 0; k < 2; k++) {
@@ -1021,6 +1033,18 @@ float riverGrade(TileInstance tile, Raster r, Run run) {
         levels[k] = dot(share, float4(select(wetCorners(z), z, 0))) * MM / known;
     }
     return saturate((levels.x - levels.y) / (3 * bed.cell));
+}
+
+// How much of what a river carries is still afloat here: all along its margins, and for a way into the lake that it enters. Brooks clear at once.
+float afloat(TileInstance tile, Raster r) {
+    Channel channels[4];
+    if (!channelsAt(rasterAt(tile, r.lattice, min(tileLevel(tile), DRAINED + 1)), channels)) return 0;
+    float most = 0;
+    [unroll] for (int k = 0; k < 4; k++) {
+        Channel c = channels[k];
+        most = max(most, c.weight * smoothstep(4, 6, c.halfWidth) * smoothstep(90, 35, c.distance - c.halfWidth));
+    }
+    return most;
 }
 
 float4 lakeSurface(float4 bed, inout View ray, out float virtualDepth) {
@@ -1073,7 +1097,7 @@ float4 lakeSurface(float4 bed, inout View ray, out float virtualDepth) {
     if (direct > 0 && current < 1 && depth > 0 && depth < 4)
         focus *= lerp(caustics(below, depth, w.sway, LAKE_CAUSTIC, pixel), 1, max(current, smoothstep(2, 4, depth)));
     bottom *= 1 + (focus - 1) * direct / max(1, direct + luma(light.sky));
-    float4 water = waterRadiance<true>(bottom, max(0, depth + w.rise), 0, w, at, view, light, biomeAt(at, GRAIN), 1 - current);
+    float4 water = waterRadiance<true>(bottom, max(0, depth + w.rise), 0, w, at, view, light, biomeAt(at, GRAIN), 1 - max(current, current < 1 ? afloat(tile, r) : 0));
     ray.far = lerp(ray.far, dist, film);
     float cosine = dot(ray.dir, g.forward);
     float z = ray.far * cosine;

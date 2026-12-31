@@ -283,6 +283,8 @@ consts! { DEFINES:
     TONES_DEEP: u32 = 20;
     SKY_GROUP: u32 = 8;
     FOG_SCALE: u32 = 3;
+    /// How much coarser plants are drawn once water has fewer pixels shaded as well.
+    LATE: f32 = 1.5;
 
     // Texture encodings: the fog ceiling in metres, and rivers in metres a second and in texels, whose roots are stored.
     FOG_CEILING_BIAS: f32 = 512.0;

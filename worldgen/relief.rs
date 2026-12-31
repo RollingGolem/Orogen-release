@@ -78,7 +78,7 @@ pub fn tile(parent: Option<&Tile>, id: Id, world: &Map) -> Tile {
     let mut height = crop(&ground);
     amplify::keep_dry(p, id, &mut height);
     amplify::preserve_shores(&mut height, &smooth, &water, id.cell() as f32);
-    amplify::watered(p, world, Tile { id, height, water, ..Default::default() }, &sand, &[])
+    amplify::watered(p, world, Tile { id, height, water, streams: amplify::inherit_streams(p, id, world), ..Default::default() }, &sand, &[])
 }
 
 /// Raises folds as rough as the measured ground is at twice their size, on land but for its `sand`.

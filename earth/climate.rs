@@ -275,6 +275,8 @@ fn suited(shares: &Share, s: &Spot, fray: f32) -> u8 {
     // Fire and drought keep woods off plains with cold winters and warm summers that are too dry for them.
     let burnt = warm > 17.5 && cold < 3.0 && rain + 4.0 * summer < (1.2 - 0.7 * broken) * need && unsure;
     let parched = summer < 1.3 * winter && 4.0 * summer < 0.45 * need && s.lat.abs() > 25.0;
+    // Where the summer monsoon of Asia brings that much, sal and teak close their crowns through any dry winter.
+    let closes = if s.lat > 5.0 && s.lon > 65.0 && s.lon < 150.0 { [0.8, 0.8] } else { [1.3, 1.8] };
     let rules: [(&[u8], bool, u8); 34] = [
         (COOL, kept < 0.25 || burnt, STEPPE),
         (&[MIXED, BROADLEAF], kept < 0.42 && warm > 17.0 && broken > 0.3, MAQUIS),
@@ -289,7 +291,7 @@ fn suited(shares: &Share, s: &Spot, fray: f32) -> u8 {
         (COOL, !north, LAUREL),
         (&[JUNGLE], warm < 19.0 || cold < 13.0, LAUREL),
         (&[LAUREL], s.lat > 13.0 && s.lon < -50.0 && cold < 14.0, MIXED),  // The pines and oaks of Mexico and of the south-east of North America.
-        (&[LAUREL, JUNGLE], cold > 14.5 && winter < 0.06 && kept < 1.3, SAVANNA),
+        (&[LAUREL, JUNGLE], cold > 14.5 && winter < 0.06 && kept < closes[0], SAVANNA),
         (&[LAUREL, BROADLEAF, MIXED], parched && kept < 0.8 && cold > 0.0, MAQUIS),
         (&[LAUREL], kept < 0.62 && (warm < 16.0 || burnt), STEPPE),
         (&[LAUREL], kept < 0.62, MAQUIS),
@@ -304,7 +306,7 @@ fn suited(shares: &Share, s: &Spot, fray: f32) -> u8 {
         (&[MAQUIS], cold < 2.0 && (kept < 0.5 - 0.25 * broken && unsure || burnt) || warm < 18.0 && kept < 0.5 && !north, STEPPE),
         (&[STEPPE, MAQUIS], cold > 11.5 && parched, MAQUIS),
         (&[STEPPE, MAQUIS], cold > 11.5 && !parched, SAVANNA),
-        (&[SAVANNA], kept > 1.8, JUNGLE),
+        (&[SAVANNA], kept > closes[1], JUNGLE),
         (&[JUNGLE], kept < 0.8, SAVANNA),
         (&[SAVANNA], warm < 16.0, STEPPE),
         (&[STEPPE, SAVANNA, MAQUIS], kept < if cold < 0.0 { 0.12 } else { 0.16 }, DESERT),

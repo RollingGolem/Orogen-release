@@ -69,7 +69,6 @@ typedef enum { COMPUTES, IDS, DEPTHS, LIGHT, LIGHT_OVER, SURFACE, SURFACE_OVER }
     X(GROUND_SEA, COMPUTES, "groundSea") \
     X(LIGHT_GROUND, COMPUTES, "lightGround") \
     X(AIR_LAKES, COMPUTES, "airLakes") \
-    X(AIR_SHORES, COMPUTES, "airShores") \
     X(REST_LAKES, COMPUTES, "restLakes") \
     X(AIR_SKY, COMPUTES, "airSky") \
     X(RECALL_CLOUDS, COMPUTES, "recallClouds") \

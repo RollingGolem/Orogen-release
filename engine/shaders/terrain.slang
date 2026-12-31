@@ -783,6 +783,12 @@ float keptIce(float steep, float cell, Climate climate) {
 
 static const int RANGE_LEVEL = LAYOUT_MAX_LEVEL - 8; // Cells of 64 m, which hold the lie of a mountain and none of its gullies.
 
+// How much rubble the mountains about have shed on the tongue of a glacier, the more the farther down between them it lies and the less snow falls.
+float strewnOver(TileInstance t, float2 lattice, Climate climate) {
+    float from = lerp(0.05, 0.7, smoothstep(1.6, 2.4, climate.rain));
+    return smoothstep(0.015, 0.07, groundAt(rasterAt(t, lattice, min(tileLevel(t), RANGE_LEVEL - 4))).curvature) * smoothstep(from, from + 0.35, downTongue(climate));
+}
+
 struct TerrainLod {
     Raster fine, coarse;
     int level;
@@ -968,6 +974,13 @@ Survey surveyed(TileInstance t, float2 lattice, TerrainLod lod, float3 at, float
             kept *= 1 - smoothstep(55, 140, s.land.height - s.land.level) * smoothstep(0.80, 1.45, length(s.land.tilt));
         }
         s.shares.snow = max(s.shares.snow, s.shares.ice * (1 - kept) * cold * shedding(s.land.tilt / clings(climate)));
+        float strewn = kept > 0 ? strewnOver(t, lattice, wide) : 0;
+        if (strewn > 0) {
+            // Under so much of it the glacier looks like the moraine beside it, but for its cliffs and a few windows.
+            float3 p = worldAt(at);
+            float ragged = 1.2 * (grain(p, 256, pixel).x - GRAIN.x) + 0.9 * (grain(p, 64, pixel).y - GRAIN.y) + 0.5 * (grain(p, 16, pixel).x - GRAIN.x);
+            kept *= 1 - smoothstep(0.22, 0.42, strewn + ragged) * smoothstep(1.3, 0.9, length(s.land.tilt));
+        }
         s.shares.ice *= kept;
     }
     cold *= 1 - iced(s.shares.ice);
@@ -1136,8 +1149,7 @@ IceLie iceAt(uint instance, float3 at, Survey s) {
     lie.height = large.height;
     lie.run = cmul(groundAt(rasterAt(t, lattice, min(tileLevel(t), RANGE_LEVEL - 2))).tilt, latticeTurn(t));
     Climate climate = climateOfIce(g.rootUv + sheetOf(at.xy) / ROOT, s.land.height);
-    float from = lerp(0.05, 0.7, smoothstep(1.6, 2.4, climate.rain));
-    lie.strewn = smoothstep(0.015, 0.07, groundAt(rasterAt(t, lattice, min(tileLevel(t), RANGE_LEVEL - 4))).curvature) * smoothstep(from, from + 0.35, downTongue(climate));
+    lie.strewn = strewnOver(t, lattice, climate);
     return lie;
 }
 

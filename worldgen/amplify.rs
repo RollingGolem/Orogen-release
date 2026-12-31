@@ -8,7 +8,7 @@ use crate::catalog::layout::{DRAINED, HALO, N, S};
 pub mod detail;
 
 /// The streams of a parent that reach a tile, in halves as long as they still bend.
-fn inherit_streams(parent: &Tile, id: Id, world: &Map) -> Vec<Stream> {
+pub fn inherit_streams(parent: &Tile, id: Id, world: &Map) -> Vec<Stream> {
     let (cell, measured) = (id.cell() as f32, id.level == DRAINED || !parent.known.is_empty());
     let mut streams = Vec::new();
     for s in &parent.streams {
@@ -22,16 +22,18 @@ pub fn tile(parent: &Tile, id: Id, world: &Map, crowns: &[Crown], snow: &[i32]) 
     let water = inherit_water(&parent.water, &parent.height, id, HALO, stream::BANK_GRADE);
     let mut height = tile::refine(&parent.height, id, world);
     keep_dry(parent, id, &mut height);
-    let original = if water.is_empty() && parent.uncut.is_empty() { Vec::new() } else { height.clone() };
+    let streams = inherit_streams(parent, id, world);
+    let original = if water.is_empty() && parent.uncut.is_empty() && streams.is_empty() { Vec::new() } else { height.clone() };
 
     detail::apply(parent, id, world, snow, &water, &mut height);
     detail::tree_wells(id, world, crowns, &mut height);
     detail::tails(parent, id, world, &mut height);
+    stream::clear(id, &streams, &original, &mut height);
     preserve_shores(&mut height, &original, &water, id.cell() as f32);
-    watered(parent, world, Tile { id, height, water, ..Default::default() }, &[], &original)
+    watered(parent, world, Tile { id, height, water, streams, ..Default::default() }, &[], &original)
 }
 
-/// Gives a tile what more is known of its ground, the `sand` there, and its streams and falls.
+/// Gives a tile what more is known of its ground, the `sand` there, and its falls, and cuts its streams.
 pub fn watered(parent: &Tile, world: &Map, mut t: Tile, sand: &[f32], original: &[i32]) -> Tile {
     let survey = world.refine(t.id, parent, sand, original, &mut t.height);
     t.falls = falls::near(parent, t.id);
@@ -40,7 +42,6 @@ pub fn watered(parent: &Tile, world: &Map, mut t: Tile, sand: &[f32], original: 
         t.still = inherit_water(&parent.still, &[], t.id, layers::RIM, 0.0);
         falls::part(&t.falls, t.id, layers::RIM, &parent.still, &[], &mut t.still, &mut []);
     }
-    t.streams = inherit_streams(parent, t.id, world);
     stream::carve_channels(parent, t.id, &t.streams, &survey, &t.still, &mut t.height, &mut t.water);
     falls::part(&t.falls, t.id, HALO, &parent.water, &parent.height, &mut t.water, &mut t.height);
     Survey { uncut: t.uncut, known: t.known, cap: t.cap, etch: t.etch, .. } = survey;

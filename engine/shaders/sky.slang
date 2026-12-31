@@ -111,21 +111,27 @@ uint bitAt(uint mask, uint n) {
     return at;
 }
 
-// A wave takes as long for one pixel as for one on each lane. So it looks through nearly two for each, of which about half rest, and shares out
-// those that are due. What is left by the shores, or before there is a history, has a second pass, for a loop makes rays twice as slow.
-void airLake<let pass : uint>(uint3 id) {
+[[vk::push_constant]] ConstantBuffer<uint> lakePass;
+
+// A wave takes as long for one pixel as for one on each lane. So it looks through nearly two for each, of which about half rest, or four of which
+// three do, and shares out those that are due. What is left by the shores, or before there is a history, has further passes, as many as it looks
+// through for each lane, for a loop makes rays twice as slow.
+[shader("compute")]
+[numthreads(RESOLVE_THREADS, 1, 1)]
+void airLakes(uint3 id : SV_DispatchThreadID) {
     static const uint LANES = 32, BUSY = 30;
-    uint slot = slotOf(id), n = WaveGetLaneIndex() + pass * LANES;
-    uint2 two[2] = { 0, 0 };
-    bool due[2] = { false, false };
-    if (slot % LANES < BUSY) {
-        [unroll] for (uint k = 0; k < 2; k++)
-            due[k] = listed(2 * (slot / LANES * BUSY + slot % LANES) + k, LAYOUT_KIND_LAKE, two[k]) && !waterRests(two[k]);
+    uint slot = slotOf(id), n = WaveGetLaneIndex() + lakePass * LANES, each = g.ease > LAYOUT_LATE ? 4 : 2;
+    uint2 at = 0;
+    bool mine = false;
+    [unroll] for (uint k = 0; k < 4; k++) {
+        uint2 one = 0;
+        bool due = k < each && slot % LANES < BUSY && listed(each * (slot / LANES * BUSY + slot % LANES) + k, LAYOUT_KIND_LAKE, one) && !waterRests(one);
+        uint those = WaveActiveBallot(due).x, many = countbits(those);
+        one = WaveReadLaneAt(one, bitAt(those, n) & 31);
+        if (!mine && n < many) at = one, mine = true;
+        n -= mine ? 0 : many;
     }
-    uint first = WaveActiveBallot(due[0]).x, second = WaveActiveBallot(due[1]).x, before = countbits(first);
-    uint2 early = WaveReadLaneAt(two[0], bitAt(first, n) & 31), late = WaveReadLaneAt(two[1], bitAt(second, n - before) & 31);
-    if (n >= before + countbits(second)) return;
-    uint2 at = n < before ? early : late;
+    if (!mine) return;
     float2 pixel = at + 0.5;
     View ray = viewRay(float4(pixel, 0, 1), 1);
     float virtualDepth;
@@ -136,26 +142,18 @@ void airLake<let pass : uint>(uint3 id) {
 
 [shader("compute")]
 [numthreads(RESOLVE_THREADS, 1, 1)]
-void airLakes(uint3 id : SV_DispatchThreadID) { airLake<0>(id); }
-
-[shader("compute")]
-[numthreads(RESOLVE_THREADS, 1, 1)]
-void airShores(uint3 id : SV_DispatchThreadID) { airLake<1>(id); }
-
-[shader("compute")]
-[numthreads(RESOLVE_THREADS, 1, 1)]
 void restLakes(uint3 id : SV_DispatchThreadID) {
     uint2 at;
     if (!listed(id, LAYOUT_KIND_LAKE, at) || !waterRests(at)) return;
     float4 mean = 0;
     bool near = true;
     [unroll] for (uint k = 0; k < 4; k++) {
-        float4 one = airOut[int2(at) + BESIDE[k]];
+        float4 one = airOut[dueBeside(at, k)];
         mean += one / 4;
         near = near && one.a < 0;
     }
     airOut[at] = float4(mean.rgb, near ? mean.a : 0);
-    pixels[mirrorSlot(at)] = pixels[mirrorSlot(int2(at) + BESIDE[0])];
+    pixels[mirrorSlot(at)] = pixels[mirrorSlot(dueBeside(at, 0))];
 }
 
 // Lists the sky's pixels that are due a march through the cumuli, or have nothing to go by.

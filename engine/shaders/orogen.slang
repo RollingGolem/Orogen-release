@@ -50,7 +50,7 @@ module orogen;
 // Air      groundFogCompute: depth, heights, fog ceiling, shadow maps, dome → fog and shafts
 //          cloudCompute: weather, noise, relief → what a quarter of the rays meet
 //          layClouds: that, the cloud map of the frame before → cloud map
-//          airLakes, airShores, airSky, airLand, restLakes, rainVertex, rainFragment: opaque scene, depth, fog, aerial volume → scene
+//          airLakes, airSky, airLand, restLakes, rainVertex, rainFragment: opaque scene, depth, fog, aerial volume → scene
 // Film     temporalFragment: scene, history → stable frame
 //          boltVertex, boltFragment, dropVertex, dropFragment, beadVertex, beadFragment: droplets, drops on leaves, scene, depth → stable frame
 //          meterCompute, bloomFragment, wideFragment: stable frame → meter, bloom

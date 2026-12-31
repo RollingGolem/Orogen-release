@@ -110,7 +110,8 @@ float4 temporalFragment(float4 position : SV_Position) : SV_Target {
     int2 beside = 0;
     // Clouds that hide most of what lies behind them move as they hang.
     float away = cloudsAway(pixel, normalize(ray), sky) / length(ray);
-    bool clouded = away < (sky ? FAR : z);
+    // Whatever of the ground still shows through one keeps its own way, or it would trail behind the cloud.
+    bool clouded = away < (sky ? FAR : z) && (sky || cloudMap.Load(int3(pixel / 2, 0)).a > 0.9);
     if (motion >= 0 && !clouded) near = closestDepth(pixel, raw, beside);
 
     float3 prev = clouded ? previousScreen(ray * away - float3(g.wind * g.timeStep, 0), false) : previousScreen(sky ? ray : ray * z, sky);

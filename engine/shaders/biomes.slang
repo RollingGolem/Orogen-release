@@ -108,7 +108,7 @@ Look seaLook() {
 // Bare till and frost-shattered peaks that stand out of the ice.
 Look iceLook() {
     Look l = {};
-    l.pal = { float3(0.36, 0.35, 0.33),
+    l.pal = { float3(0.235, 0.230, 0.215),
               float3(0.034, 0.048, 0.028), float3(0.076, 0.086, 0.042) };
     l.soil = { float3(0.082, 0.078, 0.070), float3(0.190, 0.180, 0.163), 0.90, float3(0.130, 0.120, 0.100), 0.50 };
     l.ground.frozen = 1;
